@@ -11,16 +11,13 @@
   --gold: #f6a623;
   --gold-dark: #c47f10;
   --royal-blue: #2a3f8f;
-  --royal-purple: #5b2c8e;
   --emerald: #1a8a50;
   --crimson: #c0392b;
   --parchment: #fdf6e3;
-  --parchment-dark: #e8d8b8;
   --ink: #2c1810;
 }
 .dark {
   --parchment: #1a1a2e;
-  --parchment-dark: #16213e;
   --ink: #e0d6c8;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -42,11 +39,11 @@ html, body {
 
 /* ============ RICH ANIMATIONS ============ */
 @keyframes fadeIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-@keyframes zoomIn { from{opacity:0;transform:scale(0.82)} to{opacity:1;transform:scale(1)} }
+@keyframes zoomIn { from{opacity:0;transform:scale(0.84)} to{opacity:1;transform:scale(1)} }
 @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 @keyframes spinSlow { from{transform:rotate(0)} to{transform:rotate(360deg)} }
-@keyframes slideUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 @keyframes shakeScreen { 0%,100%{transform:translate(0,0)} 20%{transform:translate(-6px,3px)} 40%{transform:translate(6px,-3px)} 60%{transform:translate(-4px,2px)} 80%{transform:translate(4px,-2px)} }
 @keyframes cardGlow { 0%,100%{box-shadow:0 0 8px rgba(246,166,35,0.35)} 50%{box-shadow:0 0 22px rgba(246,166,35,0.85)} }
 @keyframes allyLunge { 0%{transform:translateX(0) scale(1)} 40%{transform:translateX(44px) scale(1.1) rotate(5deg)} 100%{transform:translateX(0) scale(1)} }
@@ -57,7 +54,6 @@ html, body {
 @keyframes magicRing { 0%{transform:translate(-50%,-50%) scale(0.2);opacity:1} 100%{transform:translate(-50%,-50%) scale(2.1);opacity:0} }
 @keyframes slashPop { 0%{transform:translate(-50%,-50%) scale(0.3) rotate(-25deg);opacity:1} 50%{transform:translate(-50%,-50%) scale(1.25) rotate(10deg);opacity:1} 100%{transform:translate(-50%,-50%) scale(1.6) rotate(25deg);opacity:0} }
 @keyframes marchDash { to { stroke-dashoffset: -28; } }
-@keyframes dotPop { 0%{transform:scale(0.3)} 70%{transform:scale(1.25)} 100%{transform:scale(1)} }
 @keyframes bgShapeDrift { 0%{transform:translateY(110vh) rotate(0deg);opacity:0} 15%{opacity:0.22} 85%{opacity:0.22} 100%{transform:translateY(-15vh) rotate(360deg);opacity:0} }
 @keyframes confettiFall { 0%{transform:translateY(-10px) rotate(0deg) scale(1);opacity:1} 100%{transform:translateY(95vh) rotate(720deg) scale(0.7);opacity:0} }
 
@@ -69,33 +65,20 @@ html, body {
 .hit-flash { animation: hitFlash 0.38s ease-out !important; }
 .screen-shake { animation: shakeScreen 0.35s ease-out; }
 .summon-pop { animation: summonBurst 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.marching-line { animation: marchDash 0.8s linear infinite; }
+.marching-line { animation: marchDash 0.85s linear infinite; }
 
-/* Floating Geometric Background Layer */
-.bg-particles {
-  position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1;
-}
-.bg-shape {
-  position: absolute; bottom: -60px; color: rgba(253,224,71,0.55);
-  font-size: 28px; animation: bgShapeDrift linear infinite;
-}
+.bg-particles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.bg-shape { position: absolute; bottom: -60px; color: rgba(253,224,71,0.55); animation: bgShapeDrift linear infinite; }
+.confetti-piece { position: fixed; top: -20px; z-index: 200; pointer-events: none; font-weight: 900; animation: confettiFall 2.2s ease-in forwards; }
 
-/* Confetti Layer */
-.confetti-piece {
-  position: fixed; top: -20px; z-index: 200; pointer-events: none;
-  font-weight: 900; animation: confettiFall 2.2s ease-in forwards;
-}
-
-/* Sound Toggle Floating Button */
 .sound-fab {
   position: fixed; top: 12px; right: 12px; z-index: 90;
-  width: 40px; height: 40px; border-radius: 50%;
+  width: 42px; height: 42px; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,0.28);
-  background: rgba(15,23,42,0.75); color: #fde047;
+  background: rgba(15,23,42,0.78); color: #fde047;
   font-size: 16px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   backdrop-filter: blur(6px);
-  transition: transform 0.2s;
 }
 .sound-fab:active { transform: scale(0.9); }
 
@@ -105,11 +88,8 @@ html, body {
 
 /* ============ MAIN MENU ============ */
 #menu-view {
-  background-size: cover;
-  background-position: center;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  background-size: cover; background-position: center;
+  align-items: center; justify-content: center; text-align: center;
   overflow-y: auto;
 }
 .menu-overlay {
@@ -119,77 +99,49 @@ html, body {
 }
 .menu-content {
   position: relative; z-index: 3;
-  display: flex; flex-direction: column;
-  align-items: center; gap: 10px;
-  padding: 18px 20px;
-  animation: fadeIn 0.7s ease-out;
-  width: 100%; max-width: 460px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 18px 20px; animation: fadeIn 0.7s ease-out;
+  width: 100%; max-width: 480px;
 }
 .menu-shield {
-  width: 82px; height: 82px;
+  width: 80px; height: 80px;
   background: radial-gradient(circle, rgba(246,166,35,0.22), transparent 70%);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
   animation: float 3s ease-in-out infinite;
 }
-.menu-school {
-  font-size: 15px; font-weight: 700;
-  color: #93c5fd; letter-spacing: 2px;
-  display: flex; align-items: center; gap: 8px;
-}
+.menu-school { font-size: 15px; font-weight: 700; color: #93c5fd; letter-spacing: 2px; display: flex; align-items: center; gap: 8px; }
 .menu-grade-pill {
-  background: rgba(246,166,35,0.22);
-  border: 1px solid rgba(253,224,71,0.55);
-  color: #fde047;
-  font-size: 12.5px; font-weight: 900;
-  padding: 3px 14px; border-radius: 99px;
+  background: rgba(246,166,35,0.22); border: 1px solid rgba(253,224,71,0.55);
+  color: #fde047; font-size: 12.5px; font-weight: 900; padding: 3px 14px; border-radius: 99px;
 }
 .menu-title {
-  font-size: clamp(34px, 8.5vw, 54px);
-  font-weight: 900;
+  font-size: clamp(34px, 8.5vw, 54px); font-weight: 900;
   background: linear-gradient(135deg, #fde047, #f97316, #ef4444);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
-  line-height: 1.15;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); line-height: 1.15;
 }
-.menu-subtitle {
-  font-size: 17px; font-weight: 700;
-  color: #c4b5fd; letter-spacing: 6px;
-}
-/* Animated GIF Hero Parade on Main Menu */
+.menu-subtitle { font-size: 17px; font-weight: 700; color: #c4b5fd; letter-spacing: 6px; }
 .hero-parade {
   display: flex; align-items: flex-end; justify-content: center; gap: 8px;
-  background: rgba(0,0,0,0.38);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 18px; padding: 8px 12px; width: 100%;
-  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 18px; padding: 8px 12px; width: 100%; backdrop-filter: blur(6px);
 }
-.parade-item {
-  display: flex; flex-direction: column; align-items: center; flex: 1;
+.parade-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.parade-item img { width: 68px; height: 68px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+.parade-item span { font-size: 11px; font-weight: 700; color: #fde68a; margin-top: 2px; }
+.menu-student-bar {
+  width: 100%; background: rgba(15,23,42,0.72); border: 1px solid rgba(147,197,253,0.35);
+  border-radius: 14px; padding: 8px 12px; color: #e2e8f0;
+  font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
-.parade-item img {
-  width: 66px; height: 66px; object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));
-}
-.parade-item span {
-  font-size: 10.5px; font-weight: 700; color: #fde68a; margin-top: 2px;
-}
-.menu-desc {
-  width: 100%;
-  background: rgba(0,0,0,0.48);
-  border-radius: 14px; padding: 12px 16px;
-  border: 1px solid rgba(255,255,255,0.14);
-  backdrop-filter: blur(8px);
-  color: #d1d5db; font-size: 13px; line-height: 1.65;
+.menu-student-bar button {
+  padding: 5px 12px; border-radius: 8px; border: none; background: #2563eb; color: #fff;
+  font-size: 12px; font-weight: 700; cursor: pointer;
 }
 .menu-btn {
-  width: 100%; max-width: 330px;
-  padding: 14px 20px;
-  border: 2px solid rgba(255,255,255,0.16);
-  border-radius: 16px;
-  font-size: 17.5px; font-weight: 700;
-  color: #fff; cursor: pointer;
+  width: 100%; max-width: 360px; padding: 14px 20px;
+  border: 2px solid rgba(255,255,255,0.16); border-radius: 16px;
+  font-size: 18px; font-weight: 700; color: #fff; cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 10px;
   transition: all 0.25s;
 }
@@ -198,53 +150,41 @@ html, body {
 .menu-btn.btn-adventure:hover { box-shadow: 0 0 28px rgba(217,119,6,0.48); transform: scale(1.02); }
 .menu-btn.btn-workshop { background: linear-gradient(135deg, #1d4ed8, #4338ca); }
 .menu-btn.btn-workshop:hover { box-shadow: 0 0 28px rgba(67,56,202,0.48); transform: scale(1.02); }
-.menu-sub-row {
-  display: flex; gap: 10px; width: 100%; max-width: 330px;
-}
+.menu-sub-row { display: flex; gap: 10px; width: 100%; max-width: 360px; }
 .menu-mini-btn {
-  flex: 1; padding: 9px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(15,23,42,0.72);
-  color: #e2e8f0; font-size: 13px; font-weight: 700;
-  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  flex: 1; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.75);
+  color: #e2e8f0; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .menu-mini-btn:hover { border-color: var(--gold); color: #fde047; }
 
-/* ============ WORKSHOP ============ */
+/* ============ WORKSHOP (Enlarged + Always White Paper & Black Lines) ============ */
 #workshop-view {
-  background-size: cover;
-  background-position: center;
-  align-items: center;
-  justify-content: flex-start;
-  overflow-y: auto;
-  padding: 10px 12px 24px;
-  position: relative;
+  background-size: cover; background-position: center;
+  align-items: center; justify-content: flex-start;
+  overflow-y: auto; padding: 10px 12px 28px; position: relative;
 }
 #workshop-view::before {
-  content: '';
-  position: fixed; inset: 0;
-  background: rgba(253,246,227,0.88);
-  z-index: 0;
-  pointer-events: none;
+  content: ''; position: fixed; inset: 0;
+  background: rgba(253,246,227,0.9); z-index: 0; pointer-events: none;
 }
-.dark #workshop-view::before { background: rgba(15,23,42,0.9); }
+.dark #workshop-view::before { background: rgba(15,23,42,0.92); }
 #workshop-view > * { position: relative; z-index: 2; }
 
 .workshop-top-row {
-  width: 100%; max-width: 440px;
+  width: 100%; max-width: 500px;
   display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; margin-bottom: 6px; padding-right: 42px;
+  gap: 8px; margin-bottom: 6px; padding-right: 46px;
 }
 .workshop-title-wrap h2 {
-  font-size: 21px; font-weight: 900;
-  color: #78350f; display: flex; align-items: center; gap: 6px;
+  font-size: 22px; font-weight: 900; color: #78350f;
+  display: flex; align-items: center; gap: 6px;
 }
 .dark .workshop-title-wrap h2 { color: #fbbf24; }
 .backpack-badge {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 13px; border-radius: 99px;
-  font-weight: 700; font-size: 13.5px;
+  padding: 5px 14px; border-radius: 99px; font-weight: 700; font-size: 14px;
 }
 .backpack-badge.ok { background: #dbeafe; color: #1d4ed8; }
 .backpack-badge.full { background: #fee2e2; color: #dc2626; }
@@ -252,163 +192,123 @@ html, body {
 .dark .backpack-badge.full { background: #5f1e1e; color: #f87171; }
 
 .ws-tabs {
-  display: flex; gap: 6px; width: 100%; max-width: 440px;
-  background: rgba(15,23,42,0.08); padding: 4px; border-radius: 14px;
-  margin-bottom: 8px;
+  display: flex; gap: 6px; width: 100%; max-width: 500px;
+  background: rgba(15,23,42,0.08); padding: 4px; border-radius: 14px; margin-bottom: 8px;
 }
 .dark .ws-tabs { background: rgba(255,255,255,0.08); }
 .ws-tab {
-  flex: 1; padding: 9px 10px; border-radius: 10px; border: none;
-  font-size: 14px; font-weight: 700; cursor: pointer;
+  flex: 1; padding: 10px; border-radius: 10px; border: none;
+  font-size: 14.5px; font-weight: 700; cursor: pointer;
   background: transparent; color: #475569;
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  transition: all 0.2s;
 }
 .dark .ws-tab { color: #94a3b8; }
-.ws-tab.active {
-  background: #1d4ed8; color: #fff;
-  box-shadow: 0 3px 10px rgba(29,78,216,0.3);
-}
-.ws-tab.active.bp-active {
-  background: linear-gradient(135deg, #b45309, #d97706);
-  box-shadow: 0 3px 10px rgba(217,119,6,0.35);
-}
+.ws-tab.active { background: #1d4ed8; color: #fff; box-shadow: 0 3px 10px rgba(29,78,216,0.3); }
+.ws-tab.active.bp-active { background: linear-gradient(135deg, #b45309, #d97706); }
 
 .ws-toolbar {
-  display: flex; gap: 8px; width: 100%; max-width: 440px;
-  margin-bottom: 8px; flex-wrap: wrap; justify-content: center;
+  display: flex; gap: 8px; width: 100%; max-width: 500px;
+  margin-bottom: 8px; flex-wrap: wrap; justify-content: center; align-items: center;
+}
+.paper-lock-badge {
+  padding: 6px 14px; border-radius: 99px;
+  background: #ffffff; border: 2px solid #111827; color: #111827;
+  font-size: 13px; font-weight: 900;
+  display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 .tool-pill {
-  padding: 6px 12px; border-radius: 99px;
+  padding: 6px 14px; border-radius: 99px;
   border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
-  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  font-size: 13px; font-weight: 700; cursor: pointer;
   display: inline-flex; align-items: center; gap: 5px;
-  transition: all 0.2s;
 }
 .dark .tool-pill { background: #1e293b; border-color: #475569; color: #cbd5e1; }
 .tool-pill.on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 .dark .tool-pill.on { background: #451a03; border-color: #f59e0b; color: #fde047; }
-.tool-pill.paper-on { background: #e0e7ff; border-color: #4f46e5; color: #3730a3; }
-.dark .tool-pill.paper-on { background: #1e1b4b; border-color: #818cf8; color: #c7d2fe; }
 
 .bp-banner {
-  width: 100%; max-width: 440px;
+  width: 100%; max-width: 500px;
   background: #fffbeb; border: 2px solid #f59e0b;
-  border-radius: 14px; padding: 10px 14px; margin-bottom: 8px;
-  display: none;
+  border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; display: none;
 }
 .dark .bp-banner { background: #1e293b; border-color: #f59e0b; }
 .bp-banner.show { display: block; }
-.bp-banner-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-bottom: 4px;
-}
-.bp-lv-tag {
-  font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
-  background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
-}
+.bp-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.bp-lv-tag { font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 99px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 .bp-lv-tag.lv2 { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
 .bp-lv-tag.lv3 { background: #fce7f3; color: #9d174d; border-color: #ec4899; }
 .bp-nav { display: flex; align-items: center; gap: 6px; }
 .bp-nav button {
-  width: 26px; height: 26px; border-radius: 8px; border: 1px solid #cbd5e1;
+  width: 28px; height: 28px; border-radius: 8px; border: 1px solid #cbd5e1;
   background: #fff; color: #334155; cursor: pointer; font-weight: 900;
 }
 .dark .bp-nav button { background: #334155; border-color: #475569; color: #f1f5f9; }
-.bp-title { font-size: 14.5px; font-weight: 900; color: #78350f; }
+.bp-title { font-size: 15.5px; font-weight: 900; color: #78350f; }
 .dark .bp-title { color: #fde047; }
-.bp-hint { font-size: 12.5px; color: #475569; margin-top: 2px; line-height: 1.5; }
+.bp-hint { font-size: 13px; color: #475569; margin-top: 2px; line-height: 1.5; }
 .dark .bp-hint { color: #cbd5e1; }
-.bp-done-badge {
-  font-size: 11px; font-weight: 700; color: #15803d; background: #dcfce7;
-  padding: 2px 8px; border-radius: 99px;
-}
+.bp-done-badge { font-size: 11px; font-weight: 700; color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 99px; }
 
+/* ALWAYS WHITE PAPER BACKGROUND WITH CRISP BLACK GRID/DOTS */
 .grid-container {
-  background: #fff;
-  padding: 16px; border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-  border: 3px solid #cbd5e1;
+  background: #ffffff !important;
+  padding: 14px; border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+  border: 3px solid #111827 !important;
   position: relative;
+  display: flex; align-items: center; justify-content: center;
 }
-.dark .grid-container { background: #16213e; border-color: #334155; }
-.grid-svg { display: block; cursor: pointer; touch-action: none; }
+.grid-svg {
+  display: block; cursor: pointer; touch-action: none;
+  width: min(90vw, 410px);
+  height: min(90vw, 410px);
+}
 
 .grid-error {
-  margin-top: 8px;
-  width: 100%; max-width: 440px;
-  background: #fef2f2; border: 2px solid #ef4444;
-  color: #991b1b; padding: 10px 14px;
-  border-radius: 12px; font-size: 13px; font-weight: 700;
-  display: flex; align-items: flex-start; gap: 8px;
-  animation: slideUp 0.25s ease-out;
+  margin-top: 8px; width: 100%; max-width: 500px;
+  background: #fef2f2; border: 2px solid #ef4444; color: #991b1b;
+  padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+  display: flex; align-items: flex-start; gap: 8px; animation: slideUp 0.25s ease-out;
   white-space: pre-line; line-height: 1.55;
 }
 .dark .grid-error { background: #450a0a; color: #fecaca; border-color: #f87171; }
 .grid-error i { margin-top: 3px; font-size: 16px; color: #dc2626; }
 
 .craft-result-overlay {
-  position: absolute; inset: 0;
-  background: rgba(255,255,255,0.97);
-  z-index: 20; border-radius: 17px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 14px; text-align: center;
-  animation: zoomIn 0.28s ease-out;
+  position: absolute; inset: 0; background: rgba(255,255,255,0.97);
+  z-index: 20; border-radius: 17px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 18px; text-align: center;
+  animation: zoomIn 0.28s ease-out; color: #1e293b;
 }
-.dark .craft-result-overlay { background: rgba(15,23,42,0.97); }
 .craft-bonus-pill {
-  background: linear-gradient(135deg, #f59e0b, #ea580c);
-  color: #fff; font-size: 11.5px; font-weight: 900;
-  padding: 3px 12px; border-radius: 99px; margin-bottom: 5px;
-  animation: pulse 1.2s ease-in-out infinite;
+  background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+  font-size: 12.5px; font-weight: 900; padding: 4px 14px; border-radius: 99px;
+  margin-bottom: 6px; animation: pulse 1.2s ease-in-out infinite;
 }
-.craft-result-name { font-size: 21px; font-weight: 900; color: #1e293b; margin-bottom: 2px; }
-.dark .craft-result-name { color: #f1f5f9; }
-.craft-result-desc { color: #475569; margin-bottom: 10px; font-size: 12.5px; line-height: 1.45; }
-.dark .craft-result-desc { color: #cbd5e1; }
-.craft-reward-showcase {
-  display: flex; align-items: center; justify-content: center; gap: 14px;
-  margin-bottom: 12px;
-}
-.craft-reward-gif {
-  width: 92px; height: 92px; object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28));
-}
-.craft-reward-card-img {
-  width: 74px; border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-  animation: cardGlow 2s ease-in-out infinite;
-}
+.craft-result-name { font-size: 24px; font-weight: 900; color: #1e293b; margin-bottom: 4px; }
+.craft-result-desc { color: #475569; margin-bottom: 12px; font-size: 13.5px; line-height: 1.5; }
+.craft-reward-showcase { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 16px; }
+.craft-reward-gif { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28)); }
+.craft-reward-card-img { width: 112px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.28); animation: cardGlow 2s ease-in-out infinite; }
 .btn-claim {
-  background: var(--emerald); color: #fff;
-  font-size: 15.5px; font-weight: 700;
-  padding: 10px 26px; border-radius: 99px;
-  border: none; cursor: pointer;
+  background: var(--emerald); color: #fff; font-size: 16.5px; font-weight: 700;
+  padding: 12px 30px; border-radius: 99px; border: none; cursor: pointer;
   box-shadow: 0 4px 16px rgba(26,138,80,0.4);
 }
 .btn-claim:active { transform: scale(0.95); }
 
 .workshop-actions {
   display: flex; gap: 10px; margin-top: 10px;
-  width: 100%; max-width: 440px; justify-content: center;
+  width: 100%; max-width: 500px; justify-content: center;
 }
-.btn-back {
-  padding: 11px 20px; border-radius: 99px;
-  background: #e5e7eb; color: #374151;
-  font-weight: 700; font-size: 15px; border: none; cursor: pointer;
-}
+.btn-back { padding: 12px 22px; border-radius: 99px; background: #e5e7eb; color: #374151; font-weight: 700; font-size: 15.5px; border: none; cursor: pointer; }
 .dark .btn-back { background: #334155; color: #e2e8f0; }
-.btn-trash {
-  padding: 11px 16px; border-radius: 99px;
-  background: #fee2e2; color: #dc2626;
-  font-weight: 700; border: none; cursor: pointer;
-}
+.btn-trash { padding: 12px 18px; border-radius: 99px; background: #fee2e2; color: #dc2626; font-weight: 700; border: none; cursor: pointer; font-size: 16px; }
 .dark .btn-trash { background: #450a0a; color: #f87171; }
 .btn-craft {
-  flex: 1; padding: 11px 20px; border-radius: 99px;
-  font-weight: 700; font-size: 15px; border: none; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 1; padding: 12px 22px; border-radius: 99px; font-weight: 700; font-size: 16px;
+  border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
   box-shadow: 0 4px 14px rgba(0,0,0,0.15);
 }
 .btn-craft.enabled { background: #b45309; color: #fff; }
@@ -416,249 +316,185 @@ html, body {
 .btn-craft.disabled { background: #9ca3af; color: #e5e7eb; cursor: not-allowed; }
 
 .workshop-guide {
-  margin-top: 10px; padding: 12px 14px;
-  background: rgba(255,255,255,0.65);
-  border-radius: 14px; border: 1px solid rgba(148,163,184,0.35);
-  max-width: 440px; width: 100%;
+  margin-top: 10px; padding: 12px 16px; background: rgba(255,255,255,0.72);
+  border-radius: 14px; border: 1px solid rgba(148,163,184,0.35); max-width: 500px; width: 100%;
 }
-.dark .workshop-guide { background: rgba(30,41,59,0.65); border-color: rgba(100,116,139,0.35); }
-.workshop-guide h4 { font-size: 13.5px; font-weight: 900; color: #1e3a8a; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.dark .workshop-guide { background: rgba(30,41,59,0.72); border-color: rgba(100,116,139,0.35); }
+.workshop-guide h4 { font-size: 14px; font-weight: 900; color: #1e3a8a; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
 .dark .workshop-guide h4 { color: #93c5fd; }
-.workshop-guide ul { font-size: 12.5px; color: #475569; padding-left: 18px; line-height: 1.7; }
+.workshop-guide ul { font-size: 13px; color: #475569; padding-left: 18px; line-height: 1.7; }
 .dark .workshop-guide ul { color: #cbd5e1; }
 
 /* ============ MAP ============ */
-#map-view {
-  background-size: cover; background-position: center;
-  overflow-y: auto; padding: 20px; position: relative;
-}
-#map-view::before {
-  content: ''; position: fixed; inset: 0;
-  background: rgba(15,23,42,0.78); z-index: 0; pointer-events: none;
-}
+#map-view { background-size: cover; background-position: center; overflow-y: auto; padding: 20px; position: relative; }
+#map-view::before { content: ''; position: fixed; inset: 0; background: rgba(15,23,42,0.78); z-index: 0; pointer-events: none; }
 #map-view > * { position: relative; z-index: 2; }
-.map-title {
-  font-size: 28px; font-weight: 900; text-align: center; margin-bottom: 6px;
-  color: var(--gold); filter: drop-shadow(0 2px 8px rgba(246,166,35,0.4));
-}
+.map-title { font-size: 28px; font-weight: 900; text-align: center; margin-bottom: 6px; color: var(--gold); filter: drop-shadow(0 2px 8px rgba(246,166,35,0.4)); }
 .map-subtitle { text-align: center; color: #cbd5e1; font-size: 13.5px; margin-bottom: 18px; }
 .level-cards { display: flex; flex-direction: column; gap: 14px; align-items: center; padding-bottom: 84px; }
 .level-card {
-  width: 100%; max-width: 560px;
-  background: rgba(30,41,59,0.95);
-  padding: 16px; border-radius: 16px;
-  border: 2px solid #334155;
-  display: flex; gap: 14px; align-items: center; text-align: left;
+  width: 100%; max-width: 580px; background: rgba(30,41,59,0.95); padding: 16px; border-radius: 16px;
+  border: 2px solid #334155; display: flex; gap: 14px; align-items: center; text-align: left;
   cursor: pointer; transition: all 0.25s;
 }
 .level-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(246,166,35,0.18); }
 .level-card.cleared { border-color: #22c55e; }
 .level-thumb {
-  width: 68px; height: 68px; min-width: 68px;
-  background: rgba(15,23,42,0.7); border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  border: 1.5px solid rgba(255,255,255,0.12); overflow: hidden;
+  width: 72px; height: 72px; min-width: 72px; background: rgba(15,23,42,0.7); border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(255,255,255,0.12); overflow: hidden;
 }
-.level-thumb img { width: 64px; height: 64px; object-fit: contain; }
+.level-thumb img { width: 68px; height: 68px; object-fit: contain; }
 .level-info { flex: 1; }
-.level-info h3 { font-size: 17.5px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.level-info p { font-size: 12.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 8px; }
+.level-info h3 { font-size: 18px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.level-info p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 8px; }
 .level-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
 .tag-enemy { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
 .tag-grade { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
 .tag-chars { background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
 .map-back-btn {
   position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-  background: #374151; color: #fff;
-  padding: 12px 28px; border-radius: 99px;
-  font-weight: 700; font-size: 15px; border: none; cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 50;
+  background: #374151; color: #fff; padding: 12px 28px; border-radius: 99px;
+  font-weight: 700; font-size: 15px; border: none; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.4); z-index: 50;
 }
 
-/* ============ BATTLE ============ */
-#battle-view {
-  background-size: cover; background-position: center;
-  position: relative; overflow: hidden;
-}
-.battle-overlay {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.4); backdrop-filter: blur(1px);
-}
+/* ============ BATTLE (Enlarged Cards & Controls) ============ */
+#battle-view { background-size: cover; background-position: center; position: relative; overflow: hidden; }
+.battle-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(1px); }
 .battle-top-bar {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 58px 10px 14px;
-  background: rgba(0,0,0,0.42); backdrop-filter: blur(10px);
+  padding: 10px 60px 10px 14px; background: rgba(0,0,0,0.42); backdrop-filter: blur(10px);
   z-index: 30; position: relative;
 }
 .battle-top-left { display: flex; align-items: center; gap: 10px; }
-.btn-retreat {
-  padding: 8px 10px; background: #475569;
-  border-radius: 8px; border: 1px solid #64748b; color: #fff; cursor: pointer;
-}
+.btn-retreat { padding: 8px 10px; background: #475569; border-radius: 8px; border: 1px solid #64748b; color: #fff; cursor: pointer; }
 .hp-display { display: flex; align-items: center; gap: 6px; }
-.hp-display i { font-size: 21px; }
-.hp-display span { font-size: 19px; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-.battle-title {
-  font-size: 15.5px; font-weight: 700; color: #fde047; text-align: center;
-}
+.hp-display i { font-size: 22px; }
+.hp-display span { font-size: 20px; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.battle-title { font-size: 16px; font-weight: 700; color: #fde047; text-align: center; }
 .wave-indicator {
   position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
   background: rgba(0,0,0,0.55); padding: 4px 16px; border-radius: 99px;
-  font-size: 13px; font-weight: 700; color: #fff;
-  border: 1px solid rgba(255,255,255,0.2); z-index: 20;
+  font-size: 13px; font-weight: 700; color: #fff; border: 1px solid rgba(255,255,255,0.2); z-index: 20;
 }
 .battlefield {
-  flex: 1; display: flex;
-  align-items: center; justify-content: space-between;
+  flex: 1; display: flex; align-items: center; justify-content: space-between;
   padding: 0 24px; position: relative; z-index: 10;
 }
-.combatant {
-  display: flex; flex-direction: column; align-items: center;
-  width: 44%; position: relative;
-}
-.sprite-wrap {
-  position: relative; display: flex; align-items: center; justify-content: center;
-}
+.combatant { display: flex; flex-direction: column; align-items: center; width: 44%; position: relative; }
+.sprite-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
 .combatant img.unit-gif {
-  width: clamp(118px, 30vw, 220px);
-  height: clamp(118px, 30vw, 220px);
-  object-fit: contain;
-  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.48));
+  width: clamp(120px, 28vw, 225px); height: clamp(120px, 28vw, 225px);
+  object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.48));
 }
 .dmg-popup {
-  position: absolute; top: 14%; left: 50%;
-  font-size: 28px; font-weight: 900; pointer-events: none; z-index: 30;
-  text-shadow: 0 3px 6px rgba(0,0,0,0.75);
-  animation: dmgFloat 0.9s ease-out forwards;
+  position: absolute; top: 14%; left: 50%; font-size: 30px; font-weight: 900; pointer-events: none; z-index: 30;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.75); animation: dmgFloat 0.9s ease-out forwards;
 }
 .dmg-popup.to-enemy { color: #fde047; }
 .dmg-popup.to-ally { color: #f87171; }
 .fx-ring {
-  position: absolute; top: 50%; left: 50%;
-  width: 110px; height: 110px; border-radius: 50%;
-  border: 5px solid #fde047; box-shadow: 0 0 24px #f59e0b;
-  pointer-events: none; z-index: 25;
+  position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; border-radius: 50%;
+  border: 5px solid #fde047; box-shadow: 0 0 24px #f59e0b; pointer-events: none; z-index: 25;
   animation: magicRing 0.6s ease-out forwards;
 }
 .fx-slash {
-  position: absolute; top: 45%; left: 50%;
-  font-size: 52px; color: #fde047;
-  filter: drop-shadow(0 0 12px #f97316);
-  pointer-events: none; z-index: 26;
+  position: absolute; top: 45%; left: 50%; font-size: 54px; color: #fde047;
+  filter: drop-shadow(0 0 12px #f97316); pointer-events: none; z-index: 26;
   animation: slashPop 0.45s ease-out forwards;
 }
 .hp-bar-container {
-  width: 100%; max-width: 150px;
-  height: 11px; margin-top: 6px;
-  background: #374151; border-radius: 99px;
-  overflow: hidden; border: 2px solid rgba(255,255,255,0.25);
+  width: 100%; max-width: 165px; height: 12px; margin-top: 6px;
+  background: #374151; border-radius: 99px; overflow: hidden; border: 2px solid rgba(255,255,255,0.25);
 }
 .hp-bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
 .hp-bar-fill.green { background: linear-gradient(90deg, #16a34a, #4ade80); }
 .hp-bar-fill.purple { background: linear-gradient(90deg, #9333ea, #c084fc); }
 .combatant-name {
-  margin-top: 6px; font-size: 13.5px; font-weight: 700;
-  padding: 3px 12px; border-radius: 99px;
-  background: rgba(0,0,0,0.6); color: #fff;
-  border: 1px solid rgba(255,255,255,0.18);
+  margin-top: 6px; font-size: 14px; font-weight: 700; padding: 3px 14px; border-radius: 99px;
+  background: rgba(0,0,0,0.6); color: #fff; border: 1px solid rgba(255,255,255,0.18);
 }
 .empty-slot {
-  width: 104px; height: 104px;
-  border: 3px dashed rgba(255,255,255,0.32);
-  border-radius: 18px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  color: rgba(255,255,255,0.5);
-  background: rgba(0,0,0,0.2);
-  animation: pulse 2s ease-in-out infinite;
+  width: 112px; height: 112px; border: 3px dashed rgba(255,255,255,0.34); border-radius: 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.55); background: rgba(0,0,0,0.2); animation: pulse 2s ease-in-out infinite;
 }
-.empty-slot i { font-size: 32px; margin-bottom: 4px; }
-.empty-slot span { font-weight: 700; font-size: 13px; }
+.empty-slot i { font-size: 34px; margin-bottom: 4px; }
+.empty-slot span { font-weight: 700; font-size: 14px; }
 
 .battle-controls {
-  background: rgba(15,23,42,0.96);
-  padding: 10px 12px 14px;
-  border-radius: 20px 20px 0 0;
-  border-top: 2px solid #475569;
-  z-index: 20; position: relative;
+  background: rgba(15,23,42,0.96); padding: 10px 14px 16px;
+  border-radius: 22px 22px 0 0; border-top: 2px solid #475569; z-index: 20; position: relative;
 }
-.battle-message {
-  text-align: center; color: #fbbf24;
-  font-size: 13.5px; font-weight: 700; min-height: 20px; margin-bottom: 8px;
-}
-.battle-bottom { display: flex; gap: 10px; height: 126px; align-items: flex-end; }
+.battle-message { text-align: center; color: #fbbf24; font-size: 14.5px; font-weight: 700; min-height: 22px; margin-bottom: 8px; }
+.battle-bottom { display: flex; gap: 12px; height: 172px; align-items: flex-end; }
 .hand {
-  flex: 1; background: rgba(30,41,59,0.85);
-  border-radius: 14px; padding: 8px;
-  overflow-x: auto; display: flex; gap: 8px;
-  align-items: center; height: 100%; border: 1px solid #475569;
+  flex: 1; background: rgba(30,41,59,0.88); border-radius: 16px; padding: 10px;
+  overflow-x: auto; display: flex; gap: 12px; align-items: center; height: 100%; border: 1px solid #475569;
 }
+/* ENLARGED CARDS FOR IPAD & CLASSROOM READABILITY */
 .card-btn {
-  flex-shrink: 0; width: 72px; height: 102px; border-radius: 6px;
+  flex-shrink: 0; width: 104px; height: 148px; border-radius: 10px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  position: relative; border: 2px solid rgba(255,255,255,0.22);
+  position: relative; border: 2.5px solid rgba(255,255,255,0.28);
   cursor: pointer; transition: all 0.2s; overflow: hidden; padding: 0; background: #1e293b;
 }
-.card-btn.inactive { opacity: 0.3; filter: grayscale(1); cursor: not-allowed; }
-.card-btn:not(.inactive):hover { border-color: var(--gold); transform: translateY(-4px); }
+.card-btn.inactive { opacity: 0.32; filter: grayscale(1); cursor: not-allowed; }
+.card-btn:not(.inactive):hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 6px 18px rgba(246,166,35,0.35); }
 .card-btn .card-img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .card-count {
-  position: absolute; top: 3px; right: 3px;
-  background: #dc2626; color: #fff; font-size: 10px; width: 20px; height: 20px;
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-weight: 700; border: 1.5px solid #fff; z-index: 2;
+  position: absolute; top: 4px; right: 4px; background: #dc2626; color: #fff;
+  font-size: 12px; width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; border: 2px solid #fff; z-index: 2;
 }
 .card-name-tag {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  background: rgba(0,0,0,0.75); color: #fff;
-  font-size: 9px; font-weight: 700; text-align: center; padding: 2px 0; z-index: 2;
+  position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.78);
+  color: #fff; font-size: 11px; font-weight: 700; text-align: center; padding: 3px 2px; z-index: 2;
 }
 .summon-area {
-  width: 88px; background: rgba(0,0,0,0.35); border-radius: 14px;
+  width: 118px; background: rgba(0,0,0,0.38); border-radius: 16px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 6px; gap: 6px; border: 1px solid rgba(255,255,255,0.08); height: 100%;
+  padding: 8px; gap: 8px; border: 1px solid rgba(255,255,255,0.12); height: 100%;
 }
 .summon-slot {
-  width: 54px; height: 74px; border: 2px dashed rgba(255,255,255,0.25);
-  border-radius: 6px; display: flex; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.3); overflow: hidden;
+  width: 78px; height: 110px; border: 2.5px dashed rgba(255,255,255,0.3); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.35); overflow: hidden;
 }
 .summon-slot.filled { border-style: solid; border-color: var(--gold); }
 .summon-slot.filled img { width: 100%; height: 100%; object-fit: cover; }
-.summon-actions { display: flex; gap: 4px; width: 100%; }
+.summon-actions { display: flex; gap: 5px; width: 100%; }
 .btn-summon {
-  flex: 1; padding: 5px; background: #b45309; color: #fff;
-  border-radius: 8px; border: none; cursor: pointer;
-  font-weight: 700; font-size: 11px; animation: pulse 1.4s ease-in-out infinite;
+  flex: 1; padding: 7px 6px; background: #b45309; color: #fff; border-radius: 9px;
+  border: none; cursor: pointer; font-weight: 900; font-size: 13px; animation: pulse 1.4s ease-in-out infinite;
 }
 .btn-cancel-summon {
-  padding: 5px 9px; background: #991b1b; color: #fff;
-  border-radius: 8px; border: none; cursor: pointer; font-weight: 700; font-size: 11px;
+  padding: 7px 10px; background: #991b1b; color: #fff; border-radius: 9px;
+  border: none; cursor: pointer; font-weight: 900; font-size: 13px;
 }
 .btn-recharge {
-  width: 60px; height: 100%; background: #1d4ed8; color: #fff;
-  border-radius: 14px; border: none; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-weight: 700; border-bottom: 5px solid #1e3a5f;
+  width: 76px; height: 100%; background: #1d4ed8; color: #fff; border-radius: 16px;
+  border: none; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-weight: 700; border-bottom: 5px solid #1e3a5f;
 }
-.btn-recharge i { font-size: 26px; margin-bottom: 4px; animation: spinSlow 4s linear infinite; }
-.btn-recharge span { font-size: 12px; }
+.btn-recharge i { font-size: 30px; margin-bottom: 6px; animation: spinSlow 4s linear infinite; }
+.btn-recharge span { font-size: 14px; font-weight: 900; }
 
-/* ============ MODAL / QUIZ ============ */
+/* ============ MODAL / QUIZ / SHEET FORM ============ */
 .quiz-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.85);
   z-index: 120; display: flex; align-items: center; justify-content: center;
-  padding: 18px; backdrop-filter: blur(4px);
+  padding: 16px; backdrop-filter: blur(4px); overflow-y: auto;
 }
 .quiz-box {
-  background: #fff; color: #111; padding: 24px; border-radius: 20px;
-  width: 100%; max-width: 440px; box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+  background: #fff; color: #111; padding: 22px; border-radius: 20px;
+  width: 100%; max-width: 460px; box-shadow: 0 16px 48px rgba(0,0,0,0.45);
   border: 3px solid #3b82f6; animation: zoomIn 0.25s ease-out;
 }
 .dark .quiz-box { background: #1e293b; color: #f1f5f9; }
 .quiz-header {
-  font-size: 20px; font-weight: 900; color: #1d4ed8; margin-bottom: 14px;
+  font-size: 20px; font-weight: 900; color: #1d4ed8; margin-bottom: 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .dark .quiz-header { color: #60a5fa; }
@@ -669,63 +505,64 @@ html, body {
 .dark .quiz-question { background: #0f172a; color: #e2e8f0; }
 .quiz-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .btn-quiz-answer {
-  padding: 14px; border-radius: 14px; border: none; cursor: pointer;
-  font-size: 18px; font-weight: 900;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  border-bottom: 5px solid;
+  padding: 14px; border-radius: 14px; border: none; cursor: pointer; font-size: 18px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 5px solid;
 }
 .btn-yes { background: #dcfce7; color: #166534; border-bottom-color: #22c55e; }
 .btn-no { background: #fee2e2; color: #991b1b; border-bottom-color: #ef4444; }
-.quiz-feedback {
-  margin-top: 12px; padding: 12px 14px; border-radius: 12px;
-  font-size: 14px; line-height: 1.6; font-weight: 700;
-}
+.quiz-feedback { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.6; font-weight: 700; }
 .quiz-feedback.ok { background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; }
 .quiz-feedback.bad { background: #fef2f2; color: #991b1b; border: 1.5px solid #ef4444; }
 .btn-quiz-next {
-  margin-top: 14px; width: 100%; padding: 12px; border-radius: 12px;
-  border: none; background: #1d4ed8; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+  margin-top: 10px; width: 100%; padding: 12px; border-radius: 12px;
+  border: none; background: #1d4ed8; color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer;
 }
-.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.stat-card { background: #f1f5f9; border-radius: 12px; padding: 12px; text-align: center; }
+.btn-upload-sheet {
+  margin-top: 8px; width: 100%; padding: 12px; border-radius: 12px;
+  border: none; background: #15803d; color: #fff; font-size: 15.5px; font-weight: 900; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-upload-sheet:disabled { opacity: 0.6; cursor: not-allowed; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.form-input {
+  width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+  font-size: 14px; font-family: inherit; background: #fff; color: #111827;
+}
+.dark .form-input { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.stat-card { background: #f1f5f9; border-radius: 12px; padding: 10px; text-align: center; }
 .dark .stat-card { background: #0f172a; }
-.stat-num { font-size: 25px; font-weight: 900; color: #1d4ed8; }
+.stat-num { font-size: 24px; font-weight: 900; color: #1d4ed8; }
 .dark .stat-num { color: #60a5fa; }
 .stat-lbl { font-size: 12px; color: #64748b; font-weight: 700; margin-top: 2px; }
 .dark .stat-lbl { color: #94a3b8; }
 
 .end-screen {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 24px; z-index: 40;
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 40;
 }
 .end-screen.defeat { background: #450a0a; color: #fff; }
 .end-screen.victory { background: linear-gradient(135deg, #854d0e, #a16207); color: #fff; }
 .end-icon { font-size: 64px; margin-bottom: 14px; }
 .end-title { font-size: 34px; font-weight: 900; margin-bottom: 10px; }
 .end-desc { font-size: 16.5px; opacity: 0.92; margin-bottom: 24px; }
-.btn-end-back {
-  padding: 13px 30px; border-radius: 99px; font-size: 17px; font-weight: 700; border: none; cursor: pointer;
-}
+.btn-end-back { padding: 13px 30px; border-radius: 99px; font-size: 17px; font-weight: 700; border: none; cursor: pointer; margin: 6px; }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .battlefield { padding: 0 10px; }
   .combatant img.unit-gif { width: 108px; height: 108px; }
-  .battle-bottom { height: 112px; gap: 6px; }
-  .card-btn { width: 60px; height: 86px; }
-  .summon-area { width: 76px; }
-  .summon-slot { width: 46px; height: 64px; }
-  .btn-recharge { width: 50px; }
+  .battle-bottom { height: 144px; gap: 6px; }
+  .card-btn { width: 84px; height: 120px; }
+  .summon-area { width: 96px; }
+  .summon-slot { width: 62px; height: 86px; }
+  .btn-recharge { width: 62px; }
   .parade-item img { width: 56px; height: 56px; }
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- Floating Geometric Particles -->
   <div class="bg-particles" id="bg-particles"></div>
-
-  <!-- Sound Toggle -->
   <button id="sound-fab" class="sound-fab" onclick="toggleSound()" title="開關音效">
     <i class="fas fa-volume-high"></i>
   </button>
@@ -740,7 +577,6 @@ html, body {
       <h1 class="menu-title">四邊形王國</h1>
       <p class="menu-subtitle">幾何守護戰</p>
 
-      <!-- Live Animated GIF Hero Parade -->
       <div class="hero-parade">
         <div class="parade-item"><img src="assets/hero_square.gif" alt="正方形國王"><span>正方形國王</span></div>
         <div class="parade-item"><img src="assets/hero_rect.gif" alt="長方形劍士"><span>長方形劍士</span></div>
@@ -748,9 +584,11 @@ html, body {
         <div class="parade-item"><img src="assets/hero_trap.gif" alt="梯形守衛"><span>梯形守衛</span></div>
       </div>
 
-      <div class="menu-desc">
-        在<b>皇家鍛造場</b>切換<b>釘點紙</b>與<b>格仔紙</b>，挑戰<b>斜放藍圖特訓</b>鍛造角色卡，召喚四位動態幾何戰士守護王國！
+      <div class="menu-student-bar">
+        <span id="menu-student-label"><i class="fas fa-user-graduate" style="color:#60a5fa"></i> 尚未填寫學生資料</span>
+        <button onclick="playSfx('click'); openReportModal(true)">填寫 / 上傳數據</button>
       </div>
+
       <button class="menu-btn btn-adventure" onclick="playSfx('click'); showView('map')">
         <i class="fas fa-map"></i> 冒險地圖
       </button>
@@ -758,7 +596,7 @@ html, body {
         <i class="fas fa-hammer"></i> 皇家鍛造場（斜放特訓）
       </button>
       <div class="menu-sub-row">
-        <button class="menu-mini-btn" onclick="playSfx('click'); openReportModal()"><i class="fas fa-trophy"></i> 勇者戰報</button>
+        <button class="menu-mini-btn" onclick="playSfx('click'); openReportModal(false)"><i class="fas fa-cloud-arrow-up"></i> 勇者戰報 / 交表</button>
         <button class="menu-mini-btn" onclick="playSfx('click'); confirmResetProgress()"><i class="fas fa-rotate-left"></i> 重設進度</button>
       </div>
     </div>
@@ -784,13 +622,11 @@ html, body {
       </button>
     </div>
 
+    <!-- Forced Alternating Paper Indicator + Scaffold Toggle -->
     <div class="ws-toolbar">
-      <button id="btn-paper-dot" class="tool-pill paper-on" onclick="playSfx('click'); setPaperStyle('dot')">
-        <i class="fas fa-braille"></i> 釘點紙
-      </button>
-      <button id="btn-paper-grid" class="tool-pill" onclick="playSfx('click'); setPaperStyle('grid')">
-        <i class="fas fa-border-all"></i> 格仔紙
-      </button>
+      <span id="paper-lock-badge" class="paper-lock-badge">
+        <i class="fas fa-border-all"></i> 本題底紙：格仔紙（自動輪流）
+      </span>
       <button id="btn-scaffold" class="tool-pill on" onclick="playSfx('click'); toggleScaffold()">
         <i class="fas fa-lightbulb"></i> 數格提示：開
       </button>
@@ -804,7 +640,7 @@ html, body {
         </div>
         <div class="bp-nav">
           <button onclick="playSfx('click'); switchBlueprint(-1)" title="上一題">◀</button>
-          <span id="bp-counter" style="font-size:12px;font-weight:900;min-width:44px;text-align:center;">1 / 12</span>
+          <span id="bp-counter" style="font-size:12.5px;font-weight:900;min-width:46px;text-align:center;">1 / 12</span>
           <button onclick="playSfx('click'); switchBlueprint(1)" title="下一題">▶</button>
         </div>
       </div>
@@ -812,8 +648,9 @@ html, body {
       <div id="bp-hint" class="bp-hint"></div>
     </div>
 
+    <!-- Enlarged Pure White Paper Canvas -->
     <div class="grid-container" id="grid-container">
-      <svg id="grid-svg" class="grid-svg" width="280" height="280"></svg>
+      <svg id="grid-svg" class="grid-svg" viewBox="0 0 380 380"></svg>
     </div>
 
     <div id="grid-error-box"></div>
@@ -827,7 +664,7 @@ html, body {
     </div>
 
     <div class="workshop-guide">
-      <h4><i class="fas fa-circle-question"></i> 三年級數格作圖口訣：</h4>
+      <h4><i class="fas fa-circle-question"></i> 三年級數格作圖口訣（格仔紙／釘點紙輪流挑戰）：</h4>
       <ul>
         <li><b>平行四邊形</b>：一數格（看已知邊橫走幾格、直走幾格）、二平移（對邊同方向同長度）、三連線！</li>
         <li><b>梯形</b>：先找一組<b>平行但長度不同</b>的對邊（上底、下底），再把兩端連起來！</li>
@@ -849,22 +686,24 @@ html, body {
 </div>
 
 <script>
-// ============ LOCAL ASSETS (Animated Character GIFs + Optimized Cards & BGs) ============
+// ============ GOOGLE SHEET CONFIG ============
+// 老師可於下方填入部署好的 Google Apps Script Web App URL，或透過網址參數 ?sheetUrl=... 傳入
+var DEFAULT_SHEET_WEBAPP_URL = "";
+var GOOGLE_SHEET_VIEW_URL = "https://docs.google.com/spreadsheets/d/14TL-EGN1-UOQelRA6CkzulbUXdAS2QIlgsl69HkuTYk/edit";
+
+// ============ LOCAL ASSETS ============
 var IMG = {
   hero_square: "assets/hero_square.gif",
   hero_rect: "assets/hero_rect.gif",
   hero_trap: "assets/hero_trap.gif",
   hero_para: "assets/hero_para.gif",
-
   card_square: "assets/card_square.png",
   card_rect: "assets/card_rect.png",
   card_trap: "assets/card_trap.png",
   card_para: "assets/card_para.png",
-
   enemy_crooked: "assets/enemy_crooked.gif",
   enemy_shapeless: "assets/enemy_shapeless.gif",
   enemy_boss: "assets/enemy_boss.gif",
-
   bg_cover: "assets/bg_cover.jpg",
   bg_forest: "assets/bg_forest.jpg",
   bg_canyon: "assets/bg_canyon.jpg",
@@ -874,12 +713,11 @@ var IMG = {
 };
 
 var MAX_CARDS = 20;
-var STORAGE_KEY = "quad_kingdom_p3_v2";
+var STORAGE_KEY = "quad_kingdom_p3_v3";
 
-// ============ WEB AUDIO SFX (iPadOS Safari Safe) ============
+// ============ WEB AUDIO SFX ============
 var audioCtx = null;
 var soundEnabled = true;
-
 function unlockAudio() {
   if (!soundEnabled) { return; }
   try {
@@ -887,12 +725,9 @@ function unlockAudio() {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (AC) { audioCtx = new AC(); }
     }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
+    if (audioCtx && audioCtx.state === "suspended") { audioCtx.resume(); }
   } catch (e) {}
 }
-
 function playTone(freq, dur, type, vol, delay) {
   if (!soundEnabled) { return; }
   unlockAudio();
@@ -905,45 +740,32 @@ function playTone(freq, dur, type, vol, delay) {
     osc.frequency.setValueAtTime(freq, now);
     gain.gain.setValueAtTime(vol || 0.12, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + dur);
   } catch (e) {}
 }
-
 function playSfx(kind) {
   if (!soundEnabled) { return; }
   if (kind === "click") { playTone(580, 0.06, "triangle", 0.08); }
   else if (kind === "dot") { playTone(740, 0.07, "sine", 0.1); }
   else if (kind === "error") { playTone(220, 0.14, "sawtooth", 0.09); playTone(180, 0.18, "sawtooth", 0.09, 0.1); }
   else if (kind === "forge") {
-    playTone(523, 0.1, "triangle", 0.12, 0);
-    playTone(659, 0.1, "triangle", 0.12, 0.09);
-    playTone(784, 0.12, "triangle", 0.14, 0.18);
-    playTone(1046, 0.25, "triangle", 0.14, 0.27);
+    playTone(523, 0.1, "triangle", 0.12, 0); playTone(659, 0.1, "triangle", 0.12, 0.09);
+    playTone(784, 0.12, "triangle", 0.14, 0.18); playTone(1046, 0.25, "triangle", 0.14, 0.27);
   } else if (kind === "summon") {
-    playTone(440, 0.1, "sine", 0.11, 0);
-    playTone(660, 0.15, "sine", 0.12, 0.08);
-    playTone(880, 0.2, "triangle", 0.12, 0.16);
+    playTone(440, 0.1, "sine", 0.11, 0); playTone(660, 0.15, "sine", 0.12, 0.08); playTone(880, 0.2, "triangle", 0.12, 0.16);
   } else if (kind === "hit") {
-    playTone(190, 0.08, "square", 0.08, 0);
-    playTone(120, 0.1, "sawtooth", 0.08, 0.04);
+    playTone(190, 0.08, "square", 0.08, 0); playTone(120, 0.1, "sawtooth", 0.08, 0.04);
   } else if (kind === "win") {
-    [523, 659, 784, 1046, 1318].forEach(function(f, idx) {
-      playTone(f, 0.18, "triangle", 0.13, idx * 0.09);
-    });
+    [523, 659, 784, 1046, 1318].forEach(function(f, idx) { playTone(f, 0.18, "triangle", 0.13, idx * 0.09); });
   }
 }
-
 function toggleSound() {
   soundEnabled = !soundEnabled;
-  var btn = document.getElementById("sound-fab");
-  btn.innerHTML = soundEnabled ? '<i class="fas fa-volume-high"></i>' : '<i class="fas fa-volume-xmark"></i>';
+  document.getElementById("sound-fab").innerHTML = soundEnabled ? '<i class="fas fa-volume-high"></i>' : '<i class="fas fa-volume-xmark"></i>';
   if (soundEnabled) { playSfx("click"); }
 }
 
-// ============ CONFETTI & BACKGROUND PARTICLES ============
 function initBgParticles() {
   var wrap = document.getElementById("bg-particles");
   var glyphs = ["■", "▬", "▱", "⏢", "★", "✦"];
@@ -953,12 +775,10 @@ function initBgParticles() {
     var dur = (12 + Math.random() * 12).toFixed(1);
     var delay = (-Math.random() * 18).toFixed(1);
     var size = 16 + Math.floor(Math.random() * 18);
-    var g = glyphs[i % glyphs.length];
-    html += '<div class="bg-shape" style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + g + '</div>';
+    html += '<div class="bg-shape" style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;">' + glyphs[i % glyphs.length] + '</div>';
   }
   wrap.innerHTML = html;
 }
-
 function launchConfetti(count) {
   var colors = ["#fde047", "#f97316", "#60a5fa", "#34d399", "#f472b6", "#c084fc"];
   var shapes = ["■", "▬", "▱", "⏢", "★"];
@@ -976,146 +796,125 @@ function launchConfetti(count) {
   }
 }
 
-// ============ P3 CHARACTERS (4 Roles, Strictly No Rhombus) ============
+// ============ P3 CHARACTERS (4 Roles, No Rhombus) ============
 var CHARACTERS = {
-  trapezoid: {
-    id: "trapezoid", name: "梯形守衛", img: IMG.hero_trap, cardImg: IMG.card_trap, role: "坦克",
-    hp: 260, attack: 28, desc: "只有一組對邊平行（上底與下底長度不相等）"
-  },
-  rectangle: {
-    id: "rectangle", name: "長方形劍士", img: IMG.hero_rect, cardImg: IMG.card_rect, role: "戰士",
-    hp: 160, attack: 45, desc: "四個直角 + 兩組對邊平行且等長"
-  },
-  parallelogram: {
-    id: "parallelogram", name: "平行四邊形勇者", img: IMG.hero_para, cardImg: IMG.card_para, role: "刺客",
-    hp: 130, attack: 65, desc: "兩組對邊分別平行 + 兩組對邊長度分別相等"
-  },
-  square: {
-    id: "square", name: "正方形國王", img: IMG.hero_square, cardImg: IMG.card_square, role: "英雄",
-    hp: 200, attack: 70, desc: "四個直角 + 四邊相等（也是平行四邊形）"
-  }
+  trapezoid: { id: "trapezoid", name: "梯形守衛", img: IMG.hero_trap, cardImg: IMG.card_trap, role: "坦克", hp: 260, attack: 28, desc: "只有一組對邊平行（上底與下底長度不相等）" },
+  rectangle: { id: "rectangle", name: "長方形劍士", img: IMG.hero_rect, cardImg: IMG.card_rect, role: "戰士", hp: 160, attack: 45, desc: "四個直角 + 兩組對邊平行且等長" },
+  parallelogram: { id: "parallelogram", name: "平行四邊形勇者", img: IMG.hero_para, cardImg: IMG.card_para, role: "刺客", hp: 130, attack: 65, desc: "兩組對邊分別平行 + 兩組對邊長度分別相等" },
+  square: { id: "square", name: "正方形國王", img: IMG.hero_square, cardImg: IMG.card_square, role: "英雄", hp: 200, attack: 70, desc: "四個直角 + 四邊相等（也是平行四邊形）" }
 };
 
 // ============ P3 LEVELS ============
 var LEVELS = [
   {
-    id: 1, title: "第一章：直角與平行前哨", quizKey: "CH1",
-    topicTag: "重溫直角・認識平行線",
-    desc: "森林裡的樹木歪歪斜斜！運用直角、垂直線與平行線的知識導正它們！",
-    thumb: IMG.enemy_crooked,
+    id: 1, title: "第一章：直角與平行前哨", quizKey: "CH1", topicTag: "重溫直角・認識平行線",
+    desc: "森林裡的樹木歪歪斜斜！運用直角、垂直線與平行線的知識導正它們！", thumb: IMG.enemy_crooked,
     enemies: [
       { name: "歪歪怪 A", img: IMG.enemy_crooked, hp: 240, maxHp: 240, atk: 24 },
       { name: "歪歪怪 B", img: IMG.enemy_crooked, hp: 280, maxHp: 280, atk: 28 },
       { name: "歪歪斜斜首領", img: IMG.enemy_crooked, hp: 380, maxHp: 380, atk: 32 }
     ],
-    allowedChars: ["rectangle", "square"],
-    bgImg: IMG.bg_forest
+    allowedChars: ["rectangle", "square"], bgImg: IMG.bg_forest
   },
   {
-    id: 2, title: "第二章：平行四邊形峽谷", quizKey: "CH2",
-    topicTag: "平行四邊形・包含關係",
-    desc: "峽谷狂風呼嘯！召喚擁有兩組平行對邊的戰士（別忘了正方形和長方形也是喔）！",
-    thumb: IMG.enemy_shapeless,
+    id: 2, title: "第二章：平行四邊形峽谷", quizKey: "CH2", topicTag: "平行四邊形・包含關係",
+    desc: "峽谷狂風呼嘯！召喚擁有兩組平行對邊的戰士（別忘了正方形和長方形也是喔）！", thumb: IMG.enemy_shapeless,
     enemies: [
       { name: "無形怪 A", img: IMG.enemy_shapeless, hp: 320, maxHp: 320, atk: 28 },
       { name: "無形怪 B", img: IMG.enemy_shapeless, hp: 360, maxHp: 360, atk: 32 },
       { name: "無形怪首領", img: IMG.enemy_shapeless, hp: 460, maxHp: 460, atk: 36 }
     ],
-    allowedChars: ["parallelogram", "rectangle", "square"],
-    bgImg: IMG.bg_canyon
+    allowedChars: ["parallelogram", "rectangle", "square"], bgImg: IMG.bg_canyon
   },
   {
-    id: 3, title: "第三章：梯形與斜放神殿", quizKey: "CH3",
-    topicTag: "梯形特性・斜放辨認與比較",
-    desc: "終極神殿！集結四位三年級動態幾何戰士，分辨平行四邊形與梯形，擊退幾何魔王！",
-    thumb: IMG.enemy_boss,
+    id: 3, title: "第三章：梯形與斜放神殿", quizKey: "CH3", topicTag: "梯形特性・斜放辨認與比較",
+    desc: "終極神殿！集結四位三年級動態幾何戰士，分辨平行四邊形與梯形，擊退幾何魔王！", thumb: IMG.enemy_boss,
     enemies: [
       { name: "斜影護衛 A", img: IMG.enemy_shapeless, hp: 380, maxHp: 380, atk: 32 },
       { name: "斜影護衛 B", img: IMG.enemy_crooked, hp: 400, maxHp: 400, atk: 35 },
       { name: "幾何魔王", img: IMG.enemy_boss, hp: 660, maxHp: 660, atk: 42 }
     ],
-    allowedChars: ["trapezoid", "parallelogram", "rectangle", "square"],
-    bgImg: IMG.bg_temple
+    allowedChars: ["trapezoid", "parallelogram", "rectangle", "square"], bgImg: IMG.bg_temple
   }
 ];
 
-// ============ 12 BLUEPRINT CHALLENGES (Dot/Grid Paper + Slanted Training) ============
+// ============ 12 BLUEPRINTS: STRICT ALTERNATING GRID/DOT + TRUE OUTER EDGES ONLY + OUTSIDE SCAFFOLD ============
 var BLUEPRINTS = [
   {
     id: "bp1", lv: 1, lvText: "Lv.1 基礎", target: "parallelogram", requireSlanted: false, paper: "grid",
     title: "補上 1 點，完成【平行四邊形】",
     hint: "口訣：看橘色已知邊橫走 3 格，從上方橘點平移同樣格數就能找到第 4 點！",
-    locked: [{x:1,y:4},{x:4,y:4},{x:5,y:2}], guideEdge: [0, 1]
+    locked: [{x:1,y:4},{x:4,y:4},{x:5,y:2}], givenEdges: [[0,1],[1,2]], guideEdge: [0,1], scaffoldSide: "below"
   },
   {
-    id: "bp2", lv: 1, lvText: "Lv.1 基礎", target: "trapezoid", requireSlanted: false, paper: "grid",
+    id: "bp2", lv: 1, lvText: "Lv.1 基礎", target: "trapezoid", requireSlanted: false, paper: "dot",
     title: "補上 1 點，完成【梯形】",
-    hint: "口訣：底邊橫走 4 格，在上方找一點畫出平行的上底，記得長度要「不等於 4 格」喔！",
-    locked: [{x:1,y:5},{x:5,y:5},{x:2,y:2}], guideEdge: [0, 1]
+    hint: "口訣：底邊橫走 4 格，從上方橘點向右畫出一條平行上底，記得長度要「不等於 4 格」喔！",
+    locked: [{x:1,y:5},{x:5,y:5},{x:2,y:2}], givenEdges: [[0,1],[0,2]], guideEdge: [0,1], scaffoldSide: "below"
   },
   {
-    id: "bp3", lv: 1, lvText: "Lv.1 基礎", target: "parallelogram", requireSlanted: false, paper: "dot",
+    id: "bp3", lv: 1, lvText: "Lv.1 基礎", target: "parallelogram", requireSlanted: false, paper: "grid",
     title: "直立挑戰：補上 1 點，完成【平行四邊形】",
-    hint: "先數橘色直邊「直走 3 格」，再從右邊橘點平移同樣格數！",
-    locked: [{x:2,y:1},{x:2,y:4},{x:4,y:5}], guideEdge: [0, 1]
+    hint: "先數橘色直邊「直走 3 格」，再從右邊橘點向上平移同樣格數！",
+    locked: [{x:2,y:1},{x:2,y:4},{x:4,y:5}], givenEdges: [[0,1],[1,2]], guideEdge: [0,1], scaffoldSide: "left"
   },
   {
     id: "bp4", lv: 1, lvText: "Lv.1 基礎", target: "trapezoid", requireSlanted: false, paper: "dot",
     title: "直立挑戰：補上 2 點，完成【梯形】",
-    hint: "已知一條直走 4 格的邊，在另一排畫一條「平行但長度不同」的直邊！",
-    locked: [{x:1,y:1},{x:1,y:5}], guideEdge: [0, 1]
+    hint: "已知一條直走 4 格的邊，在右邊任一排畫一條「平行但長度不同」的直邊！",
+    locked: [{x:1,y:1},{x:1,y:5}], givenEdges: [[0,1]], guideEdge: [0,1], scaffoldSide: "left"
   },
   {
     id: "bp5", lv: 2, lvText: "Lv.2 斜放平行四邊形", target: "parallelogram", requireSlanted: true, paper: "grid",
     title: "斜放特訓：補上 1 點，完成【斜放平行四邊形】",
-    hint: "看流動的數格箭頭：橘色斜邊是「右 2、上 1」，從右下橘點往反方向數「左 2、下 1」試試看！",
-    locked: [{x:1,y:4},{x:3,y:3},{x:5,y:5}], guideEdge: [0, 1]
+    hint: "橘色斜邊是「右 2、上 1」，從右下橘點往反方向數「左 2、下 1」就能找到第 4 個頂點！",
+    locked: [{x:1,y:4},{x:3,y:3},{x:5,y:5}], givenEdges: [[0,1],[1,2]], guideEdge: [0,1], scaffoldSide: "vFirst"
   },
   {
     id: "bp6", lv: 2, lvText: "Lv.2 斜放平行四邊形", target: "parallelogram", requireSlanted: true, paper: "dot",
     title: "釘點紙斜放：補上 1 點，完成【斜放平行四邊形】",
-    hint: "橘色斜邊是「右 3、下 1」，從下方橘點反方向數「左 3、上 1」就能找到對邊頂點！",
-    locked: [{x:1,y:2},{x:4,y:3},{x:3,y:5}], guideEdge: [0, 1]
+    hint: "橘色斜邊是「右 3、下 1」，從下方橘點往反方向數「左 3、上 1」就能找到對邊頂點！",
+    locked: [{x:1,y:2},{x:4,y:3},{x:3,y:5}], givenEdges: [[0,1],[1,2]], guideEdge: [0,1], scaffoldSide: "hFirst"
   },
   {
-    id: "bp7", lv: 2, lvText: "Lv.2 斜放平行四邊形", target: "parallelogram", requireSlanted: true, paper: "dot",
+    id: "bp7", lv: 2, lvText: "Lv.2 斜放平行四邊形", target: "parallelogram", requireSlanted: true, paper: "grid",
     title: "大斜角特訓：補上 1 點，完成【斜放平行四邊形】",
     hint: "橘色斜邊是「右 1、上 2」，平移同樣的格數規律到右邊橘點！",
-    locked: [{x:1,y:5},{x:2,y:3},{x:5,y:4}], guideEdge: [0, 1]
+    locked: [{x:1,y:5},{x:2,y:3},{x:5,y:4}], givenEdges: [[0,1],[1,2]], guideEdge: [0,1], scaffoldSide: "vFirst"
   },
   {
-    id: "bp8", lv: 2, lvText: "Lv.2 斜放平行四邊形", target: "parallelogram", requireSlanted: true, paper: "grid",
+    id: "bp8", lv: 2, lvText: "Lv.2 斜放平行四邊形", target: "parallelogram", requireSlanted: true, paper: "dot",
     title: "雙點挑戰：補上 2 點，完成【斜放平行四邊形】",
     hint: "已知一條斜邊「右 2、上 1」，請在下方再畫一條完全一樣走法（右 2、上 1）的平行對邊！",
-    locked: [{x:1,y:3},{x:3,y:2}], guideEdge: [0, 1]
+    locked: [{x:1,y:3},{x:3,y:2}], givenEdges: [[0,1]], guideEdge: [0,1], scaffoldSide: "vFirst"
   },
   {
     id: "bp9", lv: 3, lvText: "Lv.3 斜放梯形", target: "trapezoid", requireSlanted: true, paper: "grid",
     title: "斜放梯形入門：補上 1 點，完成【斜放梯形】",
-    hint: "橘色斜邊走了 3 格斜對角（右 3、上 3）。從左下橘點往右上方斜走 1 格或 2 格（不能走 3 格，否則會變平行四邊形！）。",
-    locked: [{x:1,y:4},{x:4,y:1},{x:2,y:5}], guideEdge: [0, 1]
+    hint: "橘色斜邊是「上 3、右 3」（3 格斜對角）。從下方橘點往右上方斜走 1 格或 2 格（不能走 3 格，否則變平行四邊形！）。",
+    locked: [{x:1,y:4},{x:4,y:1},{x:2,y:5}], givenEdges: [[0,1],[0,2]], guideEdge: [0,1], scaffoldSide: "vFirst"
   },
   {
     id: "bp10", lv: 3, lvText: "Lv.3 斜放梯形", target: "trapezoid", requireSlanted: true, paper: "dot",
     title: "釘點紙斜梯形：補上 1 點，完成【斜放梯形】",
-    hint: "橘色斜邊走了兩次「右 2、上 1」（共右 4、上 2）。從下方橘點只走一次「右 2、上 1」，就能畫出較短的平行對邊！",
-    locked: [{x:0,y:4},{x:4,y:2},{x:2,y:5}], guideEdge: [0, 1]
+    hint: "橘色斜邊走了兩次「上 1、右 2」（共上 2、右 4）。從下方橘點只走一次「上 1、右 2」，就能畫出較短的平行對邊！",
+    locked: [{x:0,y:4},{x:4,y:2},{x:2,y:5}], givenEdges: [[0,1],[0,2]], guideEdge: [0,1], scaffoldSide: "vFirst"
   },
   {
     id: "bp11", lv: 3, lvText: "Lv.3 斜放梯形", target: "trapezoid", requireSlanted: true, paper: "grid",
     title: "雙點斜梯形：補上 2 點，完成【斜放梯形】",
-    hint: "橘色斜邊是「右 3、下 3」（走 3 次右 1 下 1）。請在旁邊畫一條「右 1 下 1」或「右 2 下 2」的平行邊！",
-    locked: [{x:1,y:1},{x:4,y:4}], guideEdge: [0, 1]
+    hint: "橘色斜邊是「右 3、下 3」（3 次右 1 下 1）。請在旁邊畫一條「右 1 下 1」或「右 2 下 2」的平行邊！",
+    locked: [{x:1,y:1},{x:4,y:4}], givenEdges: [[0,1]], guideEdge: [0,1], scaffoldSide: "hFirst"
   },
   {
     id: "bp12", lv: 3, lvText: "Lv.3 斜放梯形", target: "trapezoid", requireSlanted: true, paper: "dot",
     title: "終極斜梯形：補上 2 點，完成【斜放梯形】",
     hint: "橘色斜邊走了兩次「右 2、下 1」（共右 4、下 2）。在下方找兩點連出一次「右 2、下 1」的平行短邊！",
-    locked: [{x:1,y:1},{x:5,y:3}], guideEdge: [0, 1]
+    locked: [{x:1,y:1},{x:5,y:3}], givenEdges: [[0,1]], guideEdge: [0,1], scaffoldSide: "hFirst"
   }
 ];
 
-// ============ 100% ORIGINAL P3 CONCEPTUAL QUIZ BANK (Zero School Assessment Overlap) ============
+// ============ 60 ORIGINAL P3 CONCEPTUAL QUIZ QUESTIONS ============
 var QUIZ_DB = {
   CH1: [
     { q: "兩條平行線之間的垂直距離處處相等嗎？", a: true, exp: "正確！平行線之間的距離處處相等，無限延長也不會相交。" },
@@ -1185,45 +984,57 @@ var QUIZ_DB = {
   ]
 };
 
-// ============ GAME STATE & STORAGE ============
+// ============ STATE & STORAGE ============
 function defaultPersistentState() {
   return {
+    student: { cls: "", no: "", name: "" },
+    sheetWebAppUrl: DEFAULT_SHEET_WEBAPP_URL,
     inventory: { trapezoid: 0, rectangle: 1, square: 1, parallelogram: 0 },
     craftedHistory: [],
     completedBlueprints: [],
     clearedLevels: [],
+    freePaperToggle: "grid",
     stats: { totalCrafted: 0, slantedCrafted: 0, quizAnswered: 0, quizCorrect: 0 }
   };
 }
 
 function loadState() {
+  var def = defaultPersistentState();
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       var parsed = JSON.parse(raw);
-      var def = defaultPersistentState();
-      return {
-        inventory: Object.assign(def.inventory, parsed.inventory || {}),
-        craftedHistory: parsed.craftedHistory || [],
-        completedBlueprints: parsed.completedBlueprints || [],
-        clearedLevels: parsed.clearedLevels || [],
-        stats: Object.assign(def.stats, parsed.stats || {})
-      };
+      def.student = Object.assign(def.student, parsed.student || {});
+      def.sheetWebAppUrl = parsed.sheetWebAppUrl || def.sheetWebAppUrl;
+      def.inventory = Object.assign(def.inventory, parsed.inventory || {});
+      def.craftedHistory = parsed.craftedHistory || [];
+      def.completedBlueprints = parsed.completedBlueprints || [];
+      def.clearedLevels = parsed.clearedLevels || [];
+      def.freePaperToggle = parsed.freePaperToggle || "grid";
+      def.stats = Object.assign(def.stats, parsed.stats || {});
     }
   } catch (e) {}
-  return defaultPersistentState();
+  // Allow teacher to pass ?sheetUrl=... in shared link
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("sheetUrl")) { def.sheetWebAppUrl = params.get("sheetUrl"); }
+  } catch (e) {}
+  return def;
 }
 
 var saved = loadState();
 var gameState = {
   view: "menu",
+  student: saved.student,
+  sheetWebAppUrl: saved.sheetWebAppUrl,
   inventory: saved.inventory,
   craftedHistory: saved.craftedHistory,
   completedBlueprints: saved.completedBlueprints,
   clearedLevels: saved.clearedLevels,
+  freePaperToggle: saved.freePaperToggle,
   stats: saved.stats,
   workshopMode: "blueprint",
-  paperStyle: "dot",
+  paperStyle: "grid",
   showScaffold: true,
   blueprintIndex: 0,
   workshopPoints: [],
@@ -1246,16 +1057,31 @@ var gameState = {
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      student: gameState.student,
+      sheetWebAppUrl: gameState.sheetWebAppUrl,
       inventory: gameState.inventory,
       craftedHistory: gameState.craftedHistory,
       completedBlueprints: gameState.completedBlueprints,
       clearedLevels: gameState.clearedLevels,
+      freePaperToggle: gameState.freePaperToggle,
       stats: gameState.stats
     }));
   } catch (e) {}
+  updateMenuStudentLabel();
 }
 
-// ============ DARK MODE ============
+function updateMenuStudentLabel() {
+  var el = document.getElementById("menu-student-label");
+  if (!el) { return; }
+  var s = gameState.student;
+  if (s.cls || s.name) {
+    el.innerHTML = '<i class="fas fa-user-graduate" style="color:#4ade80"></i> ' +
+      (s.cls ? s.cls + " " : "") + (s.no ? "(" + s.no + ") " : "") + (s.name || "未填姓名");
+  } else {
+    el.innerHTML = '<i class="fas fa-user-graduate" style="color:#60a5fa"></i> 尚未填寫學生資料';
+  }
+}
+
 if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
   document.documentElement.classList.add("dark");
 }
@@ -1264,7 +1090,6 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", fun
   else { document.documentElement.classList.remove("dark"); }
 });
 
-// ============ VIEW MANAGEMENT ============
 function showView(viewName) {
   document.querySelectorAll(".view").forEach(function(v) { v.classList.remove("active"); });
   document.getElementById(viewName + "-view").classList.add("active");
@@ -1272,6 +1097,7 @@ function showView(viewName) {
   if (viewName === "menu") {
     document.getElementById("menu-view").style.backgroundImage = "url(" + IMG.bg_cover + ")";
     if (gameState.battleInterval) { clearInterval(gameState.battleInterval); gameState.battleInterval = null; }
+    updateMenuStudentLabel();
   }
   if (viewName === "workshop") {
     document.getElementById("workshop-view").style.backgroundImage = "url(" + IMG.bg_workshop + ")";
@@ -1286,7 +1112,6 @@ function showView(viewName) {
 function totalCards() {
   return Object.values(gameState.inventory).reduce(function(a, b) { return a + b; }, 0);
 }
-
 function updateBackpackBadge() {
   var count = totalCards();
   var badge = document.getElementById("backpack-badge");
@@ -1298,43 +1123,30 @@ function updateBackpackBadge() {
 // ============ GEOMETRY ENGINE ============
 function orientation(p, q, r) {
   var val = (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);
-  if (val === 0) { return 0; }
-  return val > 0 ? 1 : 2;
+  return val === 0 ? 0 : (val > 0 ? 1 : 2);
 }
-
 function doIntersect(p1, q1, p2, q2) {
-  var o1 = orientation(p1, q1, p2);
-  var o2 = orientation(p1, q1, q2);
-  var o3 = orientation(p2, q2, p1);
-  var o4 = orientation(p2, q2, q1);
-  return (o1 !== o2 && o3 !== o4);
+  return orientation(p1, q1, p2) !== orientation(p1, q1, q2) && orientation(p2, q2, p1) !== orientation(p2, q2, q1);
 }
-
 function orderQuadPoints(points) {
   if (points.length !== 4) { return points.slice(); }
-  if (!doIntersect(points[0], points[1], points[2], points[3]) &&
-      !doIntersect(points[1], points[2], points[3], points[0])) {
+  if (!doIntersect(points[0], points[1], points[2], points[3]) && !doIntersect(points[1], points[2], points[3], points[0])) {
     return points.slice();
   }
   var cx = (points[0].x + points[1].x + points[2].x + points[3].x) / 4;
   var cy = (points[0].y + points[1].y + points[2].y + points[3].y) / 4;
-  return points.slice().sort(function(a, b) {
-    return Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx);
-  });
+  return points.slice().sort(function(a, b) { return Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx); });
 }
-
 function formatStepVec(dx, dy) {
   var h = dx === 0 ? "" : (dx > 0 ? "右" + dx : "左" + Math.abs(dx));
   var v = dy === 0 ? "" : (dy > 0 ? "下" + dy : "上" + Math.abs(dy));
   return (h && v) ? (h + v) : (h || v || "0");
 }
-
 function isSlantedVec(v) { return v.x !== 0 && v.y !== 0; }
 
 function analyzeShape(rawPoints) {
   if (rawPoints.length !== 4) { return { type: "invalid", msg: "點數不足，請連接 4 個點！" }; }
   var p = orderQuadPoints(rawPoints);
-
   var isCollinear = function(p1, p2, p3) { return orientation(p1, p2, p3) === 0; };
   if (isCollinear(p[0], p[1], p[2]) || isCollinear(p[1], p[2], p[3]) ||
       isCollinear(p[2], p[3], p[0]) || isCollinear(p[3], p[0], p[1])) {
@@ -1343,27 +1155,21 @@ function analyzeShape(rawPoints) {
   if (doIntersect(p[0], p[1], p[2], p[3]) || doIntersect(p[1], p[2], p[3], p[0])) {
     return { type: "invalid", msg: "🩺 數學醫生診斷：線段交叉了！\n這不是一個封閉的簡單四邊形。" };
   }
-
   var distSq = function(a, b) { return Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2); };
   var d1 = distSq(p[0], p[1]), d2 = distSq(p[1], p[2]), d3 = distSq(p[2], p[3]), d4 = distSq(p[3], p[0]);
   var v1 = { x: p[1].x - p[0].x, y: p[1].y - p[0].y };
   var v2 = { x: p[2].x - p[1].x, y: p[2].y - p[1].y };
   var v3 = { x: p[3].x - p[2].x, y: p[3].y - p[2].y };
   var v4 = { x: p[0].x - p[3].x, y: p[0].y - p[3].y };
-
   var isParallel = function(va, vb) { return (va.x * vb.y - va.y * vb.x) === 0; };
   var isPerp = function(va, vb) { return (va.x * vb.x + va.y * vb.y) === 0; };
-
-  var pair1Parallel = isParallel(v1, v3);
-  var pair2Parallel = isParallel(v2, v4);
+  var pair1Parallel = isParallel(v1, v3), pair2Parallel = isParallel(v2, v4);
   var allRightAngles = isPerp(v1, v2) && isPerp(v2, v3) && isPerp(v3, v4) && isPerp(v4, v1);
   var allSidesEqual = (d1 === d2 && d2 === d3 && d3 === d4);
-
   var isSlanted = false;
   if (pair1Parallel && pair2Parallel) { isSlanted = isSlantedVec(v1) || isSlantedVec(v2); }
   else if (pair1Parallel) { isSlanted = isSlantedVec(v1); }
   else if (pair2Parallel) { isSlanted = isSlantedVec(v2); }
-
   var meta = { ordered: p, vecs: [v1, v2, v3, v4], pair1Parallel: pair1Parallel, pair2Parallel: pair2Parallel, isSlanted: isSlanted };
 
   if (allSidesEqual && allRightAngles) { return Object.assign({ type: "square" }, meta); }
@@ -1373,8 +1179,8 @@ function analyzeShape(rawPoints) {
   return Object.assign({ type: "quadrilateral" }, meta);
 }
 
-// ============ WORKSHOP LOGIC ============
-var gridSize = 7, gridSpacing = 40, gridMargin = 20;
+// ============ WORKSHOP (Enlarged 380x380 viewBox, White Paper + Black Grid/Dots, Forced Alternating Paper) ============
+var gridSize = 7, gridSpacing = 54, gridMargin = 28;
 function gridToPixel(gx, gy) { return { x: gridMargin + gx * gridSpacing, y: gridMargin + gy * gridSpacing }; }
 function getCurrentBlueprint() { return BLUEPRINTS[gameState.blueprintIndex] || BLUEPRINTS[0]; }
 
@@ -1382,7 +1188,11 @@ function initWorkshop() {
   gameState.workshopResult = null;
   gameState.workshopError = null;
   if (gameState.workshopMode === "blueprint") { loadBlueprint(gameState.blueprintIndex); }
-  else { gameState.workshopPoints = []; syncWorkshopUI(); }
+  else {
+    gameState.paperStyle = gameState.freePaperToggle;
+    gameState.workshopPoints = [];
+    syncWorkshopUI();
+  }
 }
 
 function setWorkshopMode(mode) {
@@ -1390,10 +1200,13 @@ function setWorkshopMode(mode) {
   gameState.workshopResult = null;
   gameState.workshopError = null;
   if (mode === "blueprint") { loadBlueprint(gameState.blueprintIndex); }
-  else { gameState.workshopPoints = []; syncWorkshopUI(); }
+  else {
+    gameState.paperStyle = gameState.freePaperToggle;
+    gameState.workshopPoints = [];
+    syncWorkshopUI();
+  }
 }
 
-function setPaperStyle(style) { gameState.paperStyle = style; syncWorkshopUI(); }
 function toggleScaffold() { gameState.showScaffold = !gameState.showScaffold; syncWorkshopUI(); }
 
 function loadBlueprint(idx) {
@@ -1401,6 +1214,7 @@ function loadBlueprint(idx) {
   if (idx >= BLUEPRINTS.length) { idx = 0; }
   gameState.blueprintIndex = idx;
   var bp = getCurrentBlueprint();
+  // Forced alternating paper per blueprint (odd=grid, even=dot)
   gameState.paperStyle = bp.paper;
   gameState.workshopPoints = bp.locked.map(function(pt) { return { x: pt.x, y: pt.y, locked: true }; });
   gameState.workshopResult = null;
@@ -1414,8 +1228,15 @@ function syncWorkshopUI() {
   updateBackpackBadge();
   document.getElementById("tab-blueprint").className = "ws-tab" + (gameState.workshopMode === "blueprint" ? " active bp-active" : "");
   document.getElementById("tab-free").className = "ws-tab" + (gameState.workshopMode === "free" ? " active" : "");
-  document.getElementById("btn-paper-dot").className = "tool-pill" + (gameState.paperStyle === "dot" ? " paper-on" : "");
-  document.getElementById("btn-paper-grid").className = "tool-pill" + (gameState.paperStyle === "grid" ? " paper-on" : "");
+
+  // Forced paper indicator badge (no manual toggle)
+  var pBadge = document.getElementById("paper-lock-badge");
+  if (gameState.paperStyle === "grid") {
+    pBadge.innerHTML = '<i class="fas fa-border-all"></i> 本題底紙：格仔紙（輪流切換）';
+  } else {
+    pBadge.innerHTML = '<i class="fas fa-braille"></i> 本題底紙：釘點紙（輪流切換）';
+  }
+
   var scBtn = document.getElementById("btn-scaffold");
   scBtn.className = "tool-pill" + (gameState.showScaffold ? " on" : "");
   scBtn.innerHTML = '<i class="fas fa-lightbulb"></i> 數格提示：' + (gameState.showScaffold ? "開" : "關");
@@ -1443,78 +1264,106 @@ function renderGrid() {
   var pts = gameState.workshopPoints;
   var html = "";
 
+  // Pure white background rect inside SVG
+  html += '<rect x="0" y="0" width="380" height="380" fill="#ffffff"/>';
+
+  // 1. Crisp BLACK Grid Lines in 格仔紙 mode
   if (gameState.paperStyle === "grid") {
+    var maxPos = gridMargin + (gridSize - 1) * gridSpacing;
     for (var i = 0; i < gridSize; i++) {
       var pos = gridMargin + i * gridSpacing;
-      var maxPos = gridMargin + (gridSize - 1) * gridSpacing;
-      html += '<line x1="' + gridMargin + '" y1="' + pos + '" x2="' + maxPos + '" y2="' + pos + '" stroke="#cbd5e1" stroke-width="1.2"/>';
-      html += '<line x1="' + pos + '" y1="' + gridMargin + '" x2="' + pos + '" y2="' + maxPos + '" stroke="#cbd5e1" stroke-width="1.2"/>';
+      html += '<line x1="' + gridMargin + '" y1="' + pos + '" x2="' + maxPos + '" y2="' + pos + '" stroke="#111827" stroke-width="1.5"/>';
+      html += '<line x1="' + pos + '" y1="' + gridMargin + '" x2="' + pos + '" y2="' + maxPos + '" stroke="#111827" stroke-width="1.5"/>';
     }
   }
 
-  if (pts.length >= 2) {
-    var drawPts = pts.length === 4 ? orderQuadPoints(pts) : pts;
+  // 2. Shape edges:
+  //    - If 4 points: draw clean ordered closed polygon!
+  //    - If < 4 points in Blueprint mode: ONLY draw explicit true boundary `givenEdges` (NEVER misleading diagonals!)
+  //    - If < 4 points in Free mode: draw polyline of user's clicked points
+  var strokeColor = gameState.workshopError ? "#dc2626" : "#2563eb";
+  if (pts.length === 4) {
+    var drawPts = orderQuadPoints(pts);
     var polyPoints = drawPts.map(function(p) { var pix = gridToPixel(p.x, p.y); return pix.x + "," + pix.y; }).join(" ");
-    var strokeColor = gameState.workshopError ? "#ef4444" : "#2563eb";
-    if (pts.length === 4) {
-      html += '<polygon points="' + polyPoints + '" fill="rgba(37,99,235,0.14)" stroke="' + strokeColor + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
-    } else {
-      html += '<polyline points="' + polyPoints + '" fill="none" stroke="' + strokeColor + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-    }
-  }
-
-  if (gameState.workshopMode === "blueprint") {
+    html += '<polygon points="' + polyPoints + '" fill="rgba(37,99,235,0.16)" stroke="' + strokeColor + '" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  } else if (gameState.workshopMode === "blueprint") {
     var bp = getCurrentBlueprint();
-    if (bp.locked.length >= 2) {
-      var ga = gridToPixel(bp.locked[bp.guideEdge[0]].x, bp.locked[bp.guideEdge[0]].y);
-      var gb = gridToPixel(bp.locked[bp.guideEdge[1]].x, bp.locked[bp.guideEdge[1]].y);
-      html += '<line x1="' + ga.x + '" y1="' + ga.y + '" x2="' + gb.x + '" y2="' + gb.y + '" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>';
-    }
+    bp.givenEdges.forEach(function(pair, idx) {
+      var a = gridToPixel(bp.locked[pair[0]].x, bp.locked[pair[0]].y);
+      var b = gridToPixel(bp.locked[pair[1]].x, bp.locked[pair[1]].y);
+      var edgeCol = idx === 0 ? "#ea580c" : "#2563eb";
+      html += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + edgeCol + '" stroke-width="6" stroke-linecap="round"/>';
+    });
+  } else if (pts.length >= 2) {
+    var polyStr = pts.map(function(p) { var pix = gridToPixel(p.x, p.y); return pix.x + "," + pix.y; }).join(" ");
+    html += '<polyline points="' + polyStr + '" fill="none" stroke="' + strokeColor + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
   }
 
-  // Animated marching-ants step-counting scaffold
+  // Highlight blueprint guide edge on top even when 4 points are selected
+  if (gameState.workshopMode === "blueprint") {
+    var bpG = getCurrentBlueprint();
+    var ga = gridToPixel(bpG.locked[bpG.guideEdge[0]].x, bpG.locked[bpG.guideEdge[0]].y);
+    var gb = gridToPixel(bpG.locked[bpG.guideEdge[1]].x, bpG.locked[bpG.guideEdge[1]].y);
+    html += '<line x1="' + ga.x + '" y1="' + ga.y + '" x2="' + gb.x + '" y2="' + gb.y + '" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round"/>';
+  }
+
+  // 3. OUTSIDE Step-Counting Scaffold (never overlaps interior!)
   if (gameState.showScaffold && pts.length >= 2) {
-    var pA, pB;
+    var pA, pB, side = "vFirst";
     if (gameState.workshopMode === "blueprint") {
       var bp2 = getCurrentBlueprint();
       pA = bp2.locked[bp2.guideEdge[0]];
       pB = bp2.locked[bp2.guideEdge[1]];
+      side = bp2.scaffoldSide || "vFirst";
     } else {
       pA = pts[0]; pB = pts[1];
     }
     var pixA = gridToPixel(pA.x, pA.y), pixB = gridToPixel(pB.x, pB.y);
     var dx = pB.x - pA.x, dy = pB.y - pA.y;
-    var cornerX = pixB.x, cornerY = pixA.y;
+
     if (dx !== 0 && dy !== 0) {
-      html += '<path class="marching-line" d="M ' + pixA.x + ' ' + pixA.y + ' L ' + cornerX + ' ' + cornerY + ' L ' + pixB.x + ' ' + pixB.y + '" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6,4"/>';
-      var midHx = (pixA.x + cornerX) / 2, midVy = (cornerY + pixB.y) / 2;
+      var cornerX = (side === "hFirst") ? pixB.x : pixA.x;
+      var cornerY = (side === "hFirst") ? pixA.y : pixB.y;
+      html += '<path class="marching-line" d="M ' + pixA.x + ' ' + pixA.y + ' L ' + cornerX + ' ' + cornerY + ' L ' + pixB.x + ' ' + pixB.y + '" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="7,5"/>';
+
+      var hMidX = (side === "hFirst") ? (pixA.x + cornerX) / 2 : (cornerX + pixB.x) / 2;
+      var hMidY = (side === "hFirst") ? cornerY : cornerY;
+      var vMidX = (side === "hFirst") ? cornerX : cornerX;
+      var vMidY = (side === "hFirst") ? (cornerY + pixB.y) / 2 : (pixA.y + cornerY) / 2;
+
       var hLabel = (dx > 0 ? "→" : "←") + Math.abs(dx) + "格";
       var vLabel = (dy > 0 ? "↓" : "↑") + Math.abs(dy) + "格";
-      html += '<rect x="' + (midHx - 20) + '" y="' + (cornerY - 10) + '" width="40" height="18" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>';
-      html += '<text x="' + midHx + '" y="' + (cornerY + 3) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#c2410c">' + hLabel + '</text>';
-      html += '<rect x="' + (cornerX - 20) + '" y="' + (midVy - 9) + '" width="40" height="18" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>';
-      html += '<text x="' + cornerX + '" y="' + (midVy + 4) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#c2410c">' + vLabel + '</text>';
+
+      html += '<rect x="' + (hMidX - 26) + '" y="' + (hMidY - 12) + '" width="52" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>';
+      html += '<text x="' + hMidX + '" y="' + (hMidY + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#c2410c">' + hLabel + '</text>';
+      html += '<rect x="' + (vMidX - 26) + '" y="' + (vMidY - 12) + '" width="52" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>';
+      html += '<text x="' + vMidX + '" y="' + (vMidY + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#c2410c">' + vLabel + '</text>';
     } else if (dx !== 0 || dy !== 0) {
-      var midX = (pixA.x + pixB.x) / 2, midY = (pixA.y + pixB.y) / 2 - 12;
+      var midX = (pixA.x + pixB.x) / 2;
+      var midY = (pixA.y + pixB.y) / 2;
+      if (side === "below") { midY += 20; }
+      else if (side === "left") { midX -= 32; }
+      else { midY -= 20; }
       var lbl = dx !== 0 ? ((dx > 0 ? "→" : "←") + Math.abs(dx) + "格") : ((dy > 0 ? "↓" : "↑") + Math.abs(dy) + "格");
-      html += '<rect x="' + (midX - 22) + '" y="' + (midY - 9) + '" width="44" height="18" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>';
-      html += '<text x="' + midX + '" y="' + (midY + 4) + '" text-anchor="middle" font-size="10.5" font-weight="900" fill="#c2410c">' + lbl + '</text>';
+      html += '<rect x="' + (midX - 28) + '" y="' + (midY - 12) + '" width="56" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>';
+      html += '<text x="' + midX + '" y="' + (midY + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#c2410c">' + lbl + '</text>';
     }
   }
 
+  // 4. Crisp BLACK Dots / Large Touch Targets
   for (var gy = 0; gy < gridSize; gy++) {
     for (var gx = 0; gx < gridSize; gx++) {
       var pix = gridToPixel(gx, gy);
       var match = pts.find(function(p) { return p.x === gx && p.y === gy; });
       html += '<g data-gx="' + gx + '" data-gy="' + gy + '" style="cursor:pointer">';
-      html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="16" fill="transparent"/>';
+      html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="22" fill="transparent"/>';
       if (match && match.locked) {
-        html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="8.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="3.5"/>';
+        html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="11" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>';
       } else if (match) {
-        html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="8" fill="#2563eb" stroke="#dbeafe" stroke-width="3.5"/>';
+        html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="10.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>';
       } else {
-        var rDot = gameState.paperStyle === "dot" ? 4.2 : 2.6;
-        html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="' + rDot + '" fill="' + (gameState.paperStyle === "dot" ? "#64748b" : "#94a3b8") + '"/>';
+        var rDot = gameState.paperStyle === "dot" ? 5.2 : 3.2;
+        html += '<circle cx="' + pix.x + '" cy="' + pix.y + '" r="' + rDot + '" fill="#111827"/>';
       }
       html += "</g>";
     }
@@ -1593,7 +1442,6 @@ function buildMathDoctorDiagnosis(target, analysis) {
   var vs = analysis.vecs;
   var v1s = formatStepVec(vs[0].x, vs[0].y), v3s = formatStepVec(-vs[2].x, -vs[2].y);
   var v2s = formatStepVec(vs[1].x, vs[1].y), v4s = formatStepVec(-vs[3].x, -vs[3].y);
-
   if (target === "trapezoid") {
     if (analysis.type === "parallelogram" || analysis.type === "rectangle" || analysis.type === "square") {
       return "🩺 數學醫生診斷：你畫出了【兩組對邊都平行】（上下底一樣長），所以它變成了平行四邊形！\n梯形「只有一組對邊平行」，記得讓平行的對邊長度不同喔！";
@@ -1612,7 +1460,6 @@ function buildMathDoctorDiagnosis(target, analysis) {
 function craftCards() {
   var pts = gameState.workshopPoints;
   if (pts.length !== 4) { playSfx("error"); gameState.workshopError = "請連接完整的 4 個頂點！"; renderGrid(); return; }
-
   var analysis = analyzeShape(pts);
   if (analysis.type === "invalid") { playSfx("error"); gameState.workshopError = analysis.msg; renderGrid(); return; }
 
@@ -1638,9 +1485,7 @@ function craftCards() {
     gameState.stats.totalCrafted++;
     if (analysis.isSlanted) { gameState.stats.slantedCrafted++; }
     saveState();
-    playSfx("forge");
-    launchConfetti(28);
-
+    playSfx("forge"); launchConfetti(28);
     gameState.workshopResult = {
       shapeName: shapeName, shapeDesc: shapeDesc, rewardCharId: bp.target,
       cardsToGive: cardsToGive, isSlantedBonus: bp.requireSlanted && isFirstClear, fromBlueprint: true
@@ -1650,7 +1495,6 @@ function craftCards() {
   }
 
   if (totalCards() >= MAX_CARDS) { playSfx("error"); gameState.workshopError = "背包已滿（20/20）！請先去冒險地圖戰鬥消耗卡片。"; renderGrid(); return; }
-
   var xs = pts.map(function(p) { return p.x; }), ys = pts.map(function(p) { return p.y; });
   var minX = Math.min.apply(null, xs), minY = Math.min.apply(null, ys);
   var norm = pts.map(function(p) { return { x: p.x - minX, y: p.y - minY }; });
@@ -1664,31 +1508,23 @@ function craftCards() {
 
   var rewardCharId2 = "", shapeName2 = "", shapeDesc2 = "", slantedBonus = false;
   switch (analysis.type) {
-    case "square":
-      rewardCharId2 = "square"; shapeName2 = analysis.isSlanted ? "斜放正方形" : "正方形";
-      shapeDesc2 = "太棒了！四邊相等且有四個直角（也是平行四邊形）！"; slantedBonus = analysis.isSlanted; break;
-    case "rectangle":
-      rewardCharId2 = "rectangle"; shapeName2 = analysis.isSlanted ? "斜放長方形" : "長方形";
-      shapeDesc2 = "很好！兩組對邊平行且等長，並有四個直角！"; slantedBonus = analysis.isSlanted; break;
-    case "parallelogram":
-      rewardCharId2 = "parallelogram"; shapeName2 = analysis.isSlanted ? "斜放平行四邊形" : "平行四邊形";
-      shapeDesc2 = "兩組對邊分別平行且長度相等！獲得平行四邊形勇者！"; slantedBonus = analysis.isSlanted; break;
-    case "trapezoid":
-      rewardCharId2 = "trapezoid"; shapeName2 = analysis.isSlanted ? "斜放梯形" : "梯形";
-      shapeDesc2 = "只有一組對邊平行，而且上、下底長度不同！獲得梯形守衛！"; slantedBonus = analysis.isSlanted; break;
+    case "square": rewardCharId2 = "square"; shapeName2 = analysis.isSlanted ? "斜放正方形" : "正方形"; shapeDesc2 = "太棒了！四邊相等且有四個直角！"; slantedBonus = analysis.isSlanted; break;
+    case "rectangle": rewardCharId2 = "rectangle"; shapeName2 = analysis.isSlanted ? "斜放長方形" : "長方形"; shapeDesc2 = "很好！兩組對邊平行且等長，並有四個直角！"; slantedBonus = analysis.isSlanted; break;
+    case "parallelogram": rewardCharId2 = "parallelogram"; shapeName2 = analysis.isSlanted ? "斜放平行四邊形" : "平行四邊形"; shapeDesc2 = "兩組對邊分別平行且長度相等！"; slantedBonus = analysis.isSlanted; break;
+    case "trapezoid": rewardCharId2 = "trapezoid"; shapeName2 = analysis.isSlanted ? "斜放梯形" : "梯形"; shapeDesc2 = "只有一組對邊平行，而且上、下底長度不同！"; slantedBonus = analysis.isSlanted; break;
     default:
       var allP3 = ["trapezoid", "rectangle", "parallelogram", "square"];
       rewardCharId2 = allP3[Math.floor(Math.random() * allP3.length)];
-      shapeName2 = "普通四邊形"; shapeDesc2 = "這是一個普通四邊形（沒有平行對邊）。隨機贈送 1 張卡片！"; break;
+      shapeName2 = "普通四邊形"; shapeDesc2 = "這是一個普通四邊形。隨機贈送 1 張卡片！"; break;
   }
 
   gameState.craftedHistory.push(sig);
   gameState.stats.totalCrafted++;
   if (slantedBonus) { gameState.stats.slantedCrafted++; }
+  // Forced alternate paper after each free craft!
+  gameState.freePaperToggle = (gameState.freePaperToggle === "grid") ? "dot" : "grid";
   saveState();
-  playSfx("forge");
-  launchConfetti(slantedBonus ? 36 : 20);
-
+  playSfx("forge"); launchConfetti(slantedBonus ? 36 : 20);
   gameState.workshopResult = {
     shapeName: shapeName2, shapeDesc: shapeDesc2, rewardCharId: rewardCharId2,
     cardsToGive: slantedBonus ? 2 : 1, isSlantedBonus: slantedBonus, fromBlueprint: false
@@ -1705,7 +1541,6 @@ function showCraftResult() {
   var actualGive = Math.min(r.cardsToGive, canFit);
   var bonusHtml = r.isSlantedBonus ? '<div class="craft-bonus-pill"><i class="fas fa-bolt"></i> 斜角大師加成！獎勵卡片 ×2</div>' : "";
   var btnText = actualGive > 0 ? ("領取 " + ch.name + " ×" + actualGive) : "背包已滿（紀錄已保存）";
-
   var overlay = document.createElement("div");
   overlay.className = "craft-result-overlay";
   overlay.innerHTML =
@@ -1729,10 +1564,14 @@ function claimRewards(actualGive) {
   gameState.workshopResult = null;
   gameState.workshopError = null;
   if (wasBp) { loadBlueprint((gameState.blueprintIndex + 1) % BLUEPRINTS.length); }
-  else { gameState.workshopPoints = []; syncWorkshopUI(); }
+  else {
+    gameState.paperStyle = gameState.freePaperToggle;
+    gameState.workshopPoints = [];
+    syncWorkshopUI();
+  }
 }
 
-// ============ MAP ============
+// ============ MAP & BATTLE ============
 function renderMap() {
   var container = document.getElementById("level-cards");
   container.innerHTML = LEVELS.map(function(l) {
@@ -1753,59 +1592,37 @@ function renderMap() {
   }).join("");
 }
 
-// ============ BATTLE WITH DYNAMIC COMBAT FX ============
 function spawnBattleFx(targetSelector, text, cls, withSlash) {
   var host = document.querySelector(targetSelector);
   if (!host) { return; }
   var pop = document.createElement("div");
-  pop.className = "dmg-popup " + cls;
-  pop.textContent = text;
-  host.appendChild(pop);
-  setTimeout(function() { pop.remove(); }, 950);
-
+  pop.className = "dmg-popup " + cls; pop.textContent = text;
+  host.appendChild(pop); setTimeout(function() { pop.remove(); }, 950);
   if (withSlash) {
     var slash = document.createElement("div");
-    slash.className = "fx-slash";
-    slash.innerHTML = '<i class="fas fa-burst"></i>';
-    host.appendChild(slash);
-    setTimeout(function() { slash.remove(); }, 480);
+    slash.className = "fx-slash"; slash.innerHTML = '<i class="fas fa-burst"></i>';
+    host.appendChild(slash); setTimeout(function() { slash.remove(); }, 480);
   }
 }
 
 function triggerBattleTurnFx(allyDmg, enemyDmg, hitCastle) {
-  var allyImg = document.getElementById("ally-gif");
-  var enemyImg = document.getElementById("enemy-gif");
-  var bv = document.getElementById("battle-view");
-
+  var allyImg = document.getElementById("ally-gif"), enemyImg = document.getElementById("enemy-gif"), bv = document.getElementById("battle-view");
   if (allyDmg > 0 && allyImg && enemyImg) {
-    allyImg.classList.remove("ally-lunge");
-    enemyImg.classList.remove("hit-flash");
+    allyImg.classList.remove("ally-lunge"); enemyImg.classList.remove("hit-flash");
     void allyImg.offsetWidth;
-    allyImg.classList.add("ally-lunge");
-    enemyImg.classList.add("hit-flash");
+    allyImg.classList.add("ally-lunge"); enemyImg.classList.add("hit-flash");
     spawnBattleFx("#enemy-sprite-wrap", "-" + allyDmg, "to-enemy", true);
     playSfx("hit");
   }
   if (enemyDmg > 0 && enemyImg) {
     setTimeout(function() {
-      var eImg = document.getElementById("enemy-gif");
-      var aImg = document.getElementById("ally-gif");
-      if (eImg) {
-        eImg.classList.remove("enemy-lunge");
-        void eImg.offsetWidth;
-        eImg.classList.add("enemy-lunge");
-      }
+      var eImg = document.getElementById("enemy-gif"), aImg = document.getElementById("ally-gif");
+      if (eImg) { eImg.classList.remove("enemy-lunge"); void eImg.offsetWidth; eImg.classList.add("enemy-lunge"); }
       if (hitCastle) {
-        if (bv) {
-          bv.classList.remove("screen-shake");
-          void bv.offsetWidth;
-          bv.classList.add("screen-shake");
-        }
+        if (bv) { bv.classList.remove("screen-shake"); void bv.offsetWidth; bv.classList.add("screen-shake"); }
         spawnBattleFx("#ally-sprite-wrap", "城堡 -" + enemyDmg, "to-ally", false);
       } else if (aImg) {
-        aImg.classList.remove("hit-flash");
-        void aImg.offsetWidth;
-        aImg.classList.add("hit-flash");
+        aImg.classList.remove("hit-flash"); void aImg.offsetWidth; aImg.classList.add("hit-flash");
         spawnBattleFx("#ally-sprite-wrap", "-" + enemyDmg, "to-ally", false);
       }
     }, 320);
@@ -1814,20 +1631,13 @@ function triggerBattleTurnFx(allyDmg, enemyDmg, hitCastle) {
 
 function startBattle(levelIndex) {
   var level = LEVELS[levelIndex];
-  gameState.currentLevel = level;
-  gameState.playerHP = 500;
+  gameState.currentLevel = level; gameState.playerHP = 500;
   gameState.enemyQueue = level.enemies.map(function(e) { return Object.assign({}, e); });
-  gameState.currentEnemyIndex = 0;
-  gameState.activeUnit = null;
-  gameState.activeUnitHP = 0;
+  gameState.currentEnemyIndex = 0; gameState.activeUnit = null; gameState.activeUnitHP = 0;
   gameState.selectedCard = null;
   gameState.battleMessage = "遭遇 " + gameState.enemyQueue[0].name + "！快召喚戰士或按「充能」答題補卡！";
-  gameState.lastQuizIndex = -1;
-  gameState.battleEnded = false;
-  gameState.quizOpen = false;
-  showView("battle");
-  renderBattle();
-  startBattleLoop();
+  gameState.lastQuizIndex = -1; gameState.battleEnded = false; gameState.quizOpen = false;
+  showView("battle"); renderBattle(); startBattleLoop();
 }
 
 function startBattleLoop() {
@@ -1839,29 +1649,18 @@ function startBattleLoop() {
     if (enemy.hp <= 0) {
       if (gameState.currentEnemyIndex < gameState.enemyQueue.length - 1) {
         gameState.currentEnemyIndex++;
-        var nextEnemy = gameState.enemyQueue[gameState.currentEnemyIndex];
-        gameState.battleMessage = "新的敵人：" + nextEnemy.name + " 登場！";
+        gameState.battleMessage = "新的敵人：" + gameState.enemyQueue[gameState.currentEnemyIndex].name + " 登場！";
         renderBattle();
       } else {
-        gameState.battleEnded = true;
-        clearInterval(gameState.battleInterval);
+        gameState.battleEnded = true; clearInterval(gameState.battleInterval);
         if (gameState.clearedLevels.indexOf(gameState.currentLevel.id) < 0) {
-          gameState.clearedLevels.push(gameState.currentLevel.id);
-          saveState();
+          gameState.clearedLevels.push(gameState.currentLevel.id); saveState();
         }
-        playSfx("win");
-        launchConfetti(42);
-        renderBattle();
+        playSfx("win"); launchConfetti(42); renderBattle();
       }
       return;
     }
-    if (gameState.playerHP <= 0) {
-      gameState.battleEnded = true;
-      clearInterval(gameState.battleInterval);
-      renderBattle();
-      return;
-    }
-
+    if (gameState.playerHP <= 0) { gameState.battleEnded = true; clearInterval(gameState.battleInterval); renderBattle(); return; }
     var allyDmg = 0, enemyDmg = enemy.atk, hitCastle = false;
     if (gameState.activeUnit) {
       allyDmg = gameState.activeUnit.attack;
@@ -1869,286 +1668,269 @@ function startBattleLoop() {
       gameState.activeUnitHP -= enemyDmg;
       if (gameState.activeUnitHP <= 0) {
         gameState.battleMessage = gameState.activeUnit.name + " 退場了！快派出下一張角色卡！";
-        gameState.activeUnit = null;
-        gameState.activeUnitHP = 0;
+        gameState.activeUnit = null; gameState.activeUnitHP = 0;
       }
     } else {
-      hitCastle = true;
-      gameState.playerHP = Math.max(0, gameState.playerHP - enemyDmg);
+      hitCastle = true; gameState.playerHP = Math.max(0, gameState.playerHP - enemyDmg);
       gameState.battleMessage = "城堡受損！快召喚角色或點擊「充能」拿卡！";
     }
-    renderBattle();
-    triggerBattleTurnFx(allyDmg, enemyDmg, hitCastle);
+    renderBattle(); triggerBattleTurnFx(allyDmg, enemyDmg, hitCastle);
   }, 1500);
 }
 
 function renderBattle(justSummoned) {
-  var bv = document.getElementById("battle-view");
-  var level = gameState.currentLevel;
+  var bv = document.getElementById("battle-view"), level = gameState.currentLevel;
   if (!level) { return; }
   var enemy = gameState.enemyQueue[gameState.currentEnemyIndex];
   var allDefeated = enemy && enemy.hp <= 0 && gameState.currentEnemyIndex === gameState.enemyQueue.length - 1;
-
   if (gameState.playerHP <= 0) {
-    bv.innerHTML =
-      '<div class="end-screen defeat animate-fadeIn">' +
-        '<div class="end-icon"><i class="fas fa-skull"></i></div>' +
-        '<div class="end-title">防線崩潰</div>' +
-        '<div class="end-desc">再去皇家鍛造場多畫幾個斜放圖形拿卡片，捲土重來吧！</div>' +
-        '<button class="btn-end-back" style="background:#fff;color:#7f1d1d" onclick="endBattle()">返回地圖</button>' +
-      '</div>';
+    bv.innerHTML = '<div class="end-screen defeat animate-fadeIn"><div class="end-icon"><i class="fas fa-skull"></i></div><div class="end-title">防線崩潰</div><div class="end-desc">再去皇家鍛造場多畫幾個斜放圖形拿卡片，捲土重來吧！</div><button class="btn-end-back" style="background:#fff;color:#7f1d1d" onclick="endBattle()">返回地圖</button></div>';
     return;
   }
   if (allDefeated) {
-    bv.innerHTML =
-      '<div class="end-screen victory animate-fadeIn">' +
-        '<div class="end-icon"><i class="fas fa-star animate-spinSlow" style="color:#fde047"></i></div>' +
-        '<div class="end-title">完全勝利！</div>' +
-        '<div class="end-desc">你成功守護了「' + level.title + '」！</div>' +
-        '<button class="btn-end-back" style="background:#fff;color:#92400e" onclick="endBattle()">凱旋而歸</button>' +
-      '</div>';
+    bv.innerHTML = '<div class="end-screen victory animate-fadeIn"><div class="end-icon"><i class="fas fa-star animate-spinSlow" style="color:#fde047"></i></div><div class="end-title">完全勝利！</div><div class="end-desc">你成功守護了「' + level.title + '」！</div><div><button class="btn-end-back" style="background:#16a34a;color:#fff" onclick="openReportModal(true)"><i class="fas fa-cloud-arrow-up"></i> 上傳學習紀錄</button><button class="btn-end-back" style="background:#fff;color:#92400e" onclick="endBattle()">凱旋而歸</button></div></div>';
     return;
   }
-
-  var au = gameState.activeUnit;
-  var inv = gameState.inventory;
+  var au = gameState.activeUnit, inv = gameState.inventory;
   var wave = (gameState.currentEnemyIndex + 1) + " / " + gameState.enemyQueue.length;
   var enemyHpPct = enemy ? Math.max(0, (enemy.hp / enemy.maxHp) * 100) : 0;
   var allyHpPct = au ? Math.max(0, (gameState.activeUnitHP / au.hp) * 100) : 0;
 
   var handHtml = level.allowedChars.map(function(charId) {
-    var ch = CHARACTERS[charId];
-    var count = inv[charId] || 0;
-    var inactive = count <= 0 || au !== null;
-    return '<button class="card-btn' + (inactive ? " inactive" : "") + '" ' +
-      'onclick="playSfx(\'click\'); selectCharCard(\'' + charId + '\')" ' + (inactive ? "disabled" : "") + '>' +
+    var ch = CHARACTERS[charId], count = inv[charId] || 0, inactive = count <= 0 || au !== null;
+    return '<button class="card-btn' + (inactive ? " inactive" : "") + '" onclick="playSfx(\'click\'); selectCharCard(\'' + charId + '\')" ' + (inactive ? "disabled" : "") + '>' +
       '<img src="' + ch.cardImg + '" alt="' + ch.name + '" class="card-img">' +
-      '<span class="card-count">' + count + '</span>' +
-      '<span class="card-name-tag">' + ch.name + '</span>' +
-    '</button>';
+      '<span class="card-count">' + count + '</span><span class="card-name-tag">' + ch.name + '</span></button>';
   }).join("");
 
-  var slotHtml = gameState.selectedCard
-    ? '<div class="summon-slot filled"><img src="' + CHARACTERS[gameState.selectedCard].cardImg + '" alt=""></div>'
-    : '<div class="summon-slot">+</div>';
-
-  var summonActionsHtml = (gameState.selectedCard && !au)
-    ? '<div class="summon-actions">' +
-        '<button class="btn-summon" onclick="trySummon()">召喚</button>' +
-        '<button class="btn-cancel-summon" onclick="playSfx(\'click\'); cancelSummon()">X</button>' +
-      '</div>'
-    : "";
-
+  var slotHtml = gameState.selectedCard ? '<div class="summon-slot filled"><img src="' + CHARACTERS[gameState.selectedCard].cardImg + '" alt=""></div>' : '<div class="summon-slot">+</div>';
+  var summonActionsHtml = (gameState.selectedCard && !au) ? '<div class="summon-actions"><button class="btn-summon" onclick="trySummon()">召喚</button><button class="btn-cancel-summon" onclick="playSfx(\'click\'); cancelSummon()">X</button></div>' : "";
   var allyHtml = au
-    ? '<div class="combatant ally">' +
-        '<div class="sprite-wrap" id="ally-sprite-wrap">' +
-          (justSummoned ? '<div class="fx-ring"></div>' : '') +
-          '<img id="ally-gif" class="unit-gif' + (justSummoned ? " summon-pop" : "") + '" src="' + au.img + '" alt="' + au.name + '">' +
-        '</div>' +
-        '<div class="hp-bar-container"><div class="hp-bar-fill green" style="width:' + allyHpPct + '%"></div></div>' +
-        '<div class="combatant-name">' + au.name + ' (' + gameState.activeUnitHP + ')</div>' +
-      '</div>'
-    : '<div class="combatant ally">' +
-        '<div class="sprite-wrap" id="ally-sprite-wrap">' +
-          '<div class="empty-slot"><i class="fas fa-shield-halved"></i><span>待命</span></div>' +
-        '</div>' +
-      '</div>';
+    ? '<div class="combatant ally"><div class="sprite-wrap" id="ally-sprite-wrap">' + (justSummoned ? '<div class="fx-ring"></div>' : '') + '<img id="ally-gif" class="unit-gif' + (justSummoned ? " summon-pop" : "") + '" src="' + au.img + '" alt="' + au.name + '"></div><div class="hp-bar-container"><div class="hp-bar-fill green" style="width:' + allyHpPct + '%"></div></div><div class="combatant-name">' + au.name + ' (' + gameState.activeUnitHP + ')</div></div>'
+    : '<div class="combatant ally"><div class="sprite-wrap" id="ally-sprite-wrap"><div class="empty-slot"><i class="fas fa-shield-halved"></i><span>待命</span></div></div></div>';
 
   bv.style.backgroundImage = "url(" + level.bgImg + ")";
   bv.innerHTML =
-    '<div class="battle-overlay"></div>' +
-    '<div class="wave-indicator">Wave ' + wave + '</div>' +
-    '<div class="battle-top-bar">' +
-      '<div class="battle-top-left">' +
-        '<button class="btn-retreat" onclick="playSfx(\'click\'); endBattle()" title="撤退"><i class="fas fa-right-from-bracket"></i></button>' +
-        '<div class="hp-display"><i class="fas fa-heart" style="color:#ef4444"></i><span>' + gameState.playerHP + '</span></div>' +
-      '</div>' +
-      '<div class="battle-title">' + level.title + '</div>' +
-      '<div class="hp-display"><span>' + (enemy ? enemy.hp : 0) + '</span><i class="fas fa-skull" style="color:#c084fc"></i></div>' +
-    '</div>' +
-    '<div class="battlefield">' +
-      allyHtml +
-      '<div class="combatant enemy">' +
-        '<div class="sprite-wrap" id="enemy-sprite-wrap">' +
-          '<img id="enemy-gif" class="unit-gif" src="' + (enemy ? enemy.img : "") + '" alt="' + (enemy ? enemy.name : "") + '">' +
-        '</div>' +
-        '<div class="hp-bar-container"><div class="hp-bar-fill purple" style="width:' + enemyHpPct + '%"></div></div>' +
-        '<div class="combatant-name" style="background:rgba(88,28,135,0.65)">' + (enemy ? enemy.name : "") + '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="battle-controls">' +
-      '<div class="battle-message">' + gameState.battleMessage + '</div>' +
-      '<div class="battle-bottom">' +
-        '<div class="hand">' + handHtml + '</div>' +
-        '<div class="summon-area">' + slotHtml + summonActionsHtml + '</div>' +
-        '<button class="btn-recharge" onclick="playSfx(\'click\'); startQuiz()"><i class="fas fa-sync-alt"></i><span>充能</span></button>' +
-      '</div>' +
-    '</div>';
+    '<div class="battle-overlay"></div><div class="wave-indicator">Wave ' + wave + '</div>' +
+    '<div class="battle-top-bar"><div class="battle-top-left"><button class="btn-retreat" onclick="playSfx(\'click\'); endBattle()"><i class="fas fa-right-from-bracket"></i></button><div class="hp-display"><i class="fas fa-heart" style="color:#ef4444"></i><span>' + gameState.playerHP + '</span></div></div><div class="battle-title">' + level.title + '</div><div class="hp-display"><span>' + (enemy ? enemy.hp : 0) + '</span><i class="fas fa-skull" style="color:#c084fc"></i></div></div>' +
+    '<div class="battlefield">' + allyHtml + '<div class="combatant enemy"><div class="sprite-wrap" id="enemy-sprite-wrap"><img id="enemy-gif" class="unit-gif" src="' + (enemy ? enemy.img : "") + '" alt=""></div><div class="hp-bar-container"><div class="hp-bar-fill purple" style="width:' + enemyHpPct + '%"></div></div><div class="combatant-name" style="background:rgba(88,28,135,0.65)">' + (enemy ? enemy.name : "") + '</div></div></div>' +
+    '<div class="battle-controls"><div class="battle-message">' + gameState.battleMessage + '</div><div class="battle-bottom"><div class="hand">' + handHtml + '</div><div class="summon-area">' + slotHtml + summonActionsHtml + '</div><button class="btn-recharge" onclick="playSfx(\'click\'); startQuiz()"><i class="fas fa-sync-alt"></i><span>充能</span></button></div></div>';
 }
 
 function selectCharCard(charId) {
-  if (gameState.activeUnit || gameState.selectedCard) { return; }
-  if ((gameState.inventory[charId] || 0) <= 0) { return; }
-  gameState.inventory[charId]--;
-  gameState.selectedCard = charId;
-  saveState();
-  renderBattle();
+  if (gameState.activeUnit || gameState.selectedCard || (gameState.inventory[charId] || 0) <= 0) { return; }
+  gameState.inventory[charId]--; gameState.selectedCard = charId; saveState(); renderBattle();
 }
-
 function cancelSummon() {
-  if (gameState.selectedCard) {
-    gameState.inventory[gameState.selectedCard] = (gameState.inventory[gameState.selectedCard] || 0) + 1;
-    gameState.selectedCard = null;
-    saveState();
-  }
+  if (gameState.selectedCard) { gameState.inventory[gameState.selectedCard] = (gameState.inventory[gameState.selectedCard] || 0) + 1; gameState.selectedCard = null; saveState(); }
   renderBattle();
 }
-
 function trySummon() {
   if (gameState.activeUnit || !gameState.selectedCard) { return; }
-  var charId = gameState.selectedCard;
-  var ch = CHARACTERS[charId];
-  gameState.activeUnit = ch;
-  gameState.activeUnitHP = ch.hp;
-  gameState.selectedCard = null;
+  var ch = CHARACTERS[gameState.selectedCard];
+  gameState.activeUnit = ch; gameState.activeUnitHP = ch.hp; gameState.selectedCard = null;
   gameState.battleMessage = ch.name + " 登場！" + ch.desc;
-  playSfx("summon");
-  renderBattle(true);
+  playSfx("summon"); renderBattle(true);
 }
 
 // ============ QUIZ RECHARGE ============
 function startQuiz() {
   if (gameState.quizOpen) { return; }
   gameState.quizOpen = true;
-  var level = gameState.currentLevel;
-  var questions = QUIZ_DB[level.quizKey] || QUIZ_DB.CH1;
+  var questions = QUIZ_DB[gameState.currentLevel.quizKey] || QUIZ_DB.CH1;
   var newIndex, attempts = 0;
-  do {
-    newIndex = Math.floor(Math.random() * questions.length);
-    attempts++;
-  } while (newIndex === gameState.lastQuizIndex && attempts < 10);
+  do { newIndex = Math.floor(Math.random() * questions.length); attempts++; } while (newIndex === gameState.lastQuizIndex && attempts < 10);
   gameState.lastQuizIndex = newIndex;
   var q = questions[newIndex];
-
   var quizEl = document.createElement("div");
-  quizEl.className = "quiz-overlay";
-  quizEl.id = "quiz-overlay";
-  quizEl.innerHTML =
-    '<div class="quiz-box">' +
-      '<div class="quiz-header"><span><i class="fas fa-book-open"></i> 知識充能站</span><span style="font-size:12px;opacity:0.75;">背包 ' + totalCards() + '/20</span></div>' +
-      '<div class="quiz-question">' + q.q + '</div>' +
-      '<div class="quiz-answers" id="quiz-btn-row">' +
-        '<button class="btn-quiz-answer btn-yes" onclick="answerQuiz(true)"><i class="fas fa-check"></i> 是 (Yes)</button>' +
-        '<button class="btn-quiz-answer btn-no" onclick="answerQuiz(false)"><i class="fas fa-xmark"></i> 否 (No)</button>' +
-      '</div>' +
-      '<div id="quiz-feedback-area"></div>' +
-    '</div>';
+  quizEl.className = "quiz-overlay"; quizEl.id = "quiz-overlay";
+  quizEl.innerHTML = '<div class="quiz-box"><div class="quiz-header"><span><i class="fas fa-book-open"></i> 知識充能站</span><span style="font-size:12px;opacity:0.75;">背包 ' + totalCards() + '/20</span></div><div class="quiz-question">' + q.q + '</div><div class="quiz-answers" id="quiz-btn-row"><button class="btn-quiz-answer btn-yes" onclick="answerQuiz(true)"><i class="fas fa-check"></i> 是 (Yes)</button><button class="btn-quiz-answer btn-no" onclick="answerQuiz(false)"><i class="fas fa-xmark"></i> 否 (No)</button></div><div id="quiz-feedback-area"></div></div>';
   document.body.appendChild(quizEl);
 }
-
 function answerQuiz(userAns) {
-  var level = gameState.currentLevel;
-  var questions = QUIZ_DB[level.quizKey] || QUIZ_DB.CH1;
-  var q = questions[gameState.lastQuizIndex];
+  var level = gameState.currentLevel, q = (QUIZ_DB[level.quizKey] || QUIZ_DB.CH1)[gameState.lastQuizIndex];
   var isCorrect = (userAns === q.a);
-
-  gameState.stats.quizAnswered++;
-  if (isCorrect) { gameState.stats.quizCorrect++; }
-
-  var btnRow = document.getElementById("quiz-btn-row");
-  if (btnRow) { btnRow.style.display = "none"; }
-
+  gameState.stats.quizAnswered++; if (isCorrect) { gameState.stats.quizCorrect++; }
+  var btnRow = document.getElementById("quiz-btn-row"); if (btnRow) { btnRow.style.display = "none"; }
   var rewardMsg = "";
   if (isCorrect) {
     playSfx("forge");
-    var space = Math.max(0, MAX_CARDS - totalCards());
-    var toGive = Math.min(2, space);
+    var toGive = Math.min(2, Math.max(0, MAX_CARDS - totalCards()));
     var gainedNames = [];
     for (var i = 0; i < toGive; i++) {
       var randChar = level.allowedChars[Math.floor(Math.random() * level.allowedChars.length)];
       gameState.inventory[randChar] = (gameState.inventory[randChar] || 0) + 1;
       gainedNames.push(CHARACTERS[randChar].name);
     }
-    if (toGive > 0) {
-      rewardMsg = "🎁 獲得補給：" + gainedNames.join("、") + "！";
-      gameState.battleMessage = "知識就是力量！獲得 " + gainedNames.join("、") + "！";
-    } else {
-      rewardMsg = "💼 背包已滿（20/20），快召喚戰士出戰吧！";
-      gameState.battleMessage = "答對了！（背包已滿，快召喚角色！）";
-    }
+    rewardMsg = toGive > 0 ? ("🎁 獲得補給：" + gainedNames.join("、") + "！") : "💼 背包已滿（20/20），快召喚戰士出戰吧！";
+    gameState.battleMessage = toGive > 0 ? ("知識就是力量！獲得 " + gainedNames.join("、") + "！") : "答對了！（背包已滿，快召喚角色！）";
   } else {
-    playSfx("error");
-    gameState.battleMessage = "答錯了沒關係，記住口訣下次一定對！";
+    playSfx("error"); gameState.battleMessage = "答錯了沒關係，記住口訣下次一定對！";
   }
   saveState();
-
   var fb = document.getElementById("quiz-feedback-area");
   if (fb) {
-    fb.innerHTML =
-      '<div class="quiz-feedback ' + (isCorrect ? "ok" : "bad") + '">' +
-        '<div style="font-size:16px;margin-bottom:4px;">' + (isCorrect ? "✅ 答對了！" : "❌ 差一點點！") + '</div>' +
-        '<div>' + q.exp + '</div>' +
-        (rewardMsg ? '<div style="margin-top:6px;">' + rewardMsg + '</div>' : '') +
-      '</div>' +
-      '<button class="btn-quiz-next" onclick="playSfx(\'click\'); closeQuiz()">繼續戰鬥</button>';
+    fb.innerHTML = '<div class="quiz-feedback ' + (isCorrect ? "ok" : "bad") + '"><div style="font-size:16px;margin-bottom:4px;">' + (isCorrect ? "✅ 答對了！" : "❌ 差一點點！") + '</div><div>' + q.exp + '</div>' + (rewardMsg ? '<div style="margin-top:6px;">' + rewardMsg + '</div>' : '') + '</div><button class="btn-quiz-next" onclick="playSfx(\'click\'); closeQuiz()">繼續戰鬥</button>';
   }
 }
-
 function closeQuiz() {
   gameState.quizOpen = false;
-  var overlay = document.getElementById("quiz-overlay");
-  if (overlay) { overlay.remove(); }
+  var overlay = document.getElementById("quiz-overlay"); if (overlay) { overlay.remove(); }
   renderBattle();
 }
-
 function endBattle() {
   if (gameState.battleInterval) { clearInterval(gameState.battleInterval); gameState.battleInterval = null; }
-  if (gameState.selectedCard) {
-    gameState.inventory[gameState.selectedCard] = (gameState.inventory[gameState.selectedCard] || 0) + 1;
-    gameState.selectedCard = null;
-    saveState();
-  }
-  gameState.battleEnded = true;
-  showView("map");
+  if (gameState.selectedCard) { gameState.inventory[gameState.selectedCard] = (gameState.inventory[gameState.selectedCard] || 0) + 1; gameState.selectedCard = null; saveState(); }
+  gameState.battleEnded = true; showView("map");
 }
 
-// ============ WARRIOR REPORT & RESET ============
-function openReportModal() {
-  var acc = gameState.stats.quizAnswered > 0
-    ? Math.round((gameState.stats.quizCorrect / gameState.stats.quizAnswered) * 100) + "%"
-    : "—";
+// ============ WARRIOR REPORT & GOOGLE SHEET UPLOAD ============
+function openReportModal(focusForm) {
+  var existing = document.getElementById("report-modal");
+  if (existing) { existing.remove(); }
+  var accNum = gameState.stats.quizAnswered > 0 ? Math.round((gameState.stats.quizCorrect / gameState.stats.quizAnswered) * 100) : 0;
+  var accStr = gameState.stats.quizAnswered > 0 ? (accNum + "%") : "—";
+
   var modal = document.createElement("div");
-  modal.className = "quiz-overlay";
-  modal.id = "report-modal";
+  modal.className = "quiz-overlay"; modal.id = "report-modal";
   modal.innerHTML =
     '<div class="quiz-box">' +
-      '<div class="quiz-header"><span><i class="fas fa-trophy" style="color:#f59e0b"></i> 勇者成長戰報</span></div>' +
+      '<div class="quiz-header"><span><i class="fas fa-trophy" style="color:#f59e0b"></i> 勇者戰報與數據提交</span></div>' +
       '<div class="stat-grid">' +
         '<div class="stat-card"><div class="stat-num">' + gameState.completedBlueprints.length + ' / ' + BLUEPRINTS.length + '</div><div class="stat-lbl">斜放藍圖完成數</div></div>' +
         '<div class="stat-card"><div class="stat-num">' + gameState.stats.slantedCrafted + '</div><div class="stat-lbl">斜放圖形鍛造次數</div></div>' +
         '<div class="stat-card"><div class="stat-num">' + gameState.clearedLevels.length + ' / ' + LEVELS.length + '</div><div class="stat-lbl">戰場通關章節</div></div>' +
-        '<div class="stat-card"><div class="stat-num">' + acc + '</div><div class="stat-lbl">知識充能正確率 (' + gameState.stats.quizCorrect + '/' + gameState.stats.quizAnswered + ')</div></div>' +
+        '<div class="stat-card"><div class="stat-num">' + accStr + '</div><div class="stat-lbl">知識充能正確率 (' + gameState.stats.quizCorrect + '/' + gameState.stats.quizAnswered + ')</div></div>' +
       '</div>' +
-      '<div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:12px;">背包角色卡：正方形 ×' + gameState.inventory.square + '｜長方形 ×' + gameState.inventory.rectangle + '｜平行四邊形 ×' + gameState.inventory.parallelogram + '｜梯形 ×' + gameState.inventory.trapezoid + '</div>' +
-      '<button class="btn-quiz-next" onclick="document.getElementById(\'report-modal\').remove()">關閉</button>' +
+      '<div style="font-size:13px;font-weight:900;margin-bottom:6px;color:#1e3a8a;"><i class="fas fa-user-pen"></i> 學生資料（儲存至 Google 試算表）</div>' +
+      '<div class="form-row">' +
+        '<input id="inp-cls" class="form-input" placeholder="班別 (例: 3A)" value="' + (gameState.student.cls || "") + '">' +
+        '<input id="inp-no" class="form-input" placeholder="學號 (例: 12)" value="' + (gameState.student.no || "") + '">' +
+      '</div>' +
+      '<input id="inp-name" class="form-input" style="margin-bottom:8px;" placeholder="學生姓名" value="' + (gameState.student.name || "") + '">' +
+      '<button id="btn-upload-sheet" class="btn-upload-sheet" onclick="submitToGoogleSheet()"><i class="fas fa-cloud-arrow-up"></i> 上傳數據至 Google 試算表</button>' +
+      '<div id="sheet-upload-status" style="font-size:12.5px;font-weight:700;margin-top:6px;text-align:center;"></div>' +
+      '<details style="margin-top:8px;font-size:12px;color:#64748b;">' +
+        '<summary style="cursor:pointer;font-weight:700;">⚙️ 老師設定（Google Apps Script 連結 / 匯出 CSV）</summary>' +
+        '<div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">' +
+          '<input id="inp-sheet-url" class="form-input" style="font-size:12px;" placeholder="貼上 Apps Script Web App 網址 (https://script.google.com/...)" value="' + (gameState.sheetWebAppUrl || "") + '">' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button class="btn-quiz-next" style="margin-top:0;padding:7px;font-size:12px;background:#475569;" onclick="saveSheetUrl()">儲存連結</button>' +
+            '<button class="btn-quiz-next" style="margin-top:0;padding:7px;font-size:12px;background:#0f766e;" onclick="copyCsvRow()">複製數據行</button>' +
+          '</div>' +
+        '</div>' +
+      '</details>' +
+      '<button class="btn-quiz-next" onclick="saveStudentInputs(); document.getElementById(\'report-modal\').remove()">關閉</button>' +
     '</div>';
   document.body.appendChild(modal);
+  if (focusForm) {
+    var clsEl = document.getElementById("inp-cls");
+    if (clsEl) { clsEl.focus(); }
+  }
+}
+
+function saveStudentInputs() {
+  var cls = document.getElementById("inp-cls");
+  var no = document.getElementById("inp-no");
+  var name = document.getElementById("inp-name");
+  if (cls) { gameState.student.cls = cls.value.trim(); }
+  if (no) { gameState.student.no = no.value.trim(); }
+  if (name) { gameState.student.name = name.value.trim(); }
+  saveState();
+}
+
+function saveSheetUrl() {
+  var el = document.getElementById("inp-sheet-url");
+  if (el) {
+    gameState.sheetWebAppUrl = el.value.trim();
+    saveState();
+    var st = document.getElementById("sheet-upload-status");
+    if (st) { st.style.color = "#15803d"; st.textContent = "✅ 已儲存 Google Apps Script 上傳網址！"; }
+  }
+}
+
+function buildRecordPayload() {
+  saveStudentInputs();
+  var acc = gameState.stats.quizAnswered > 0 ? Math.round((gameState.stats.quizCorrect / gameState.stats.quizAnswered) * 100) : 0;
+  return {
+    timestamp: new Date().toLocaleString("zh-HK"),
+    cls: gameState.student.cls || "未填",
+    no: gameState.student.no || "未填",
+    name: gameState.student.name || "未填",
+    blueprints: gameState.completedBlueprints.length,
+    slantedCrafted: gameState.stats.slantedCrafted,
+    totalCrafted: gameState.stats.totalCrafted,
+    clearedLevels: gameState.clearedLevels.length + " / " + LEVELS.length,
+    quizCorrect: gameState.stats.quizCorrect,
+    quizAnswered: gameState.stats.quizAnswered,
+    accuracy: acc
+  };
+}
+
+function copyCsvRow() {
+  var d = buildRecordPayload();
+  var row = [d.timestamp, d.cls, d.no, d.name, d.blueprints, d.slantedCrafted, d.totalCrafted, d.clearedLevels, d.quizCorrect, d.quizAnswered, d.accuracy].join("\t");
+  var st = document.getElementById("sheet-upload-status");
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(row).then(function() {
+      if (st) { st.style.color = "#0f766e"; st.textContent = "✅ 已複製數據！可直接貼到 Google 試算表。"; }
+    });
+  } else if (st) {
+    st.style.color = "#0f766e"; st.textContent = row;
+  }
+}
+
+function submitToGoogleSheet() {
+  var d = buildRecordPayload();
+  var st = document.getElementById("sheet-upload-status");
+  var btn = document.getElementById("btn-upload-sheet");
+  if (!gameState.student.cls || !gameState.student.name) {
+    playSfx("error");
+    if (st) { st.style.color = "#dc2626"; st.textContent = "請先填寫「班別」與「學生姓名」再上傳喔！"; }
+    return;
+  }
+  var url = (document.getElementById("inp-sheet-url") && document.getElementById("inp-sheet-url").value.trim()) || gameState.sheetWebAppUrl;
+  if (!url) {
+    copyCsvRow();
+    if (st) { st.style.color = "#b45309"; st.textContent = "⚠️ 老師尚未填入 Apps Script 網址，已先幫你複製數據！"; }
+    return;
+  }
+  gameState.sheetWebAppUrl = url; saveState();
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 上傳中...'; }
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(d)
+  }).then(function() {
+    playSfx("forge"); launchConfetti(20);
+    if (st) { st.style.color = "#15803d"; st.textContent = "✅ 數據已成功上傳至老師的 Google 試算表！"; }
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> 已上傳（可再次更新）'; }
+  }).catch(function() {
+    playSfx("error");
+    if (st) { st.style.color = "#dc2626"; st.textContent = "❌ 上傳失敗，請檢查網絡或稍後再試。"; }
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-cloud-arrow-up"></i> 重新上傳'; }
+  });
 }
 
 function confirmResetProgress() {
   if (!confirm("確定要重設所有遊戲進度、卡片與藍圖紀錄嗎？（適合共用平板重置）")) { return; }
   localStorage.removeItem(STORAGE_KEY);
   var fresh = defaultPersistentState();
+  gameState.student = fresh.student;
   gameState.inventory = fresh.inventory;
   gameState.craftedHistory = fresh.craftedHistory;
   gameState.completedBlueprints = fresh.completedBlueprints;
   gameState.clearedLevels = fresh.clearedLevels;
+  gameState.freePaperToggle = fresh.freePaperToggle;
   gameState.stats = fresh.stats;
+  updateMenuStudentLabel();
   alert("進度已重設完成！");
 }
 
 // ============ INIT ============
 initBgParticles();
+updateMenuStudentLabel();
 document.getElementById("menu-view").style.backgroundImage = "url(" + IMG.bg_cover + ")";
 </script>
 </body>

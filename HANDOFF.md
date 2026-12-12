@@ -1,33 +1,31 @@
 # 四邊形王國（三年級動態版）｜專案交接文件（HANDOFF）
 
-## 1. 專案目標與定位
-- **年級與課題**：小學三年級・3S1 四邊形（二）（平行線、平行四邊形、梯形；重溫正方形、長方形；**不含菱形**）。
-- **重點突破弱項**：針對學生在**釘點紙**及**格仔紙**上製作**斜放平行四邊形與梯形**的困難，設計「藍圖補畫模式」、「流動數格提示鷹架」與「數學醫生即時診斷」。
-- **合規保證**：60 題知識充能是非題及 12 關藍圖座標題全為原創通用概念題，**與校內評估完全無關**。
+## 1. 正式線上連結與數據試算表
+- **Vercel 正式網址（iPadOS Safari / 課堂投影適用）**：https://p3-quadrilateral-kingdom.vercel.app/
+- **GitHub 儲存庫**：https://github.com/KCOBAPS1/p3-quadrilateral-kingdom
+- **學生數據 Google 試算表（位於 `9.四邊形（二）`）**：https://docs.google.com/spreadsheets/d/14TL-EGN1-UOQelRA6CkzulbUXdAS2QIlgsl69HkuTYk/edit
 
-## 2. 檔案結構
-```text
-p3-quadrilateral-kingdom/
-├── index.html                 # 完整單頁互動遊戲（iPadOS Safari 適配）
-├── school-logo.png            # 學校校徽（本地快取）
-├── assets/
-│   ├── hero_square.gif        # 動態 GIF：正方形國王
-│   ├── hero_rect.gif          # 動態 GIF：長方形劍士
-│   ├── hero_para.gif          # 動態 GIF：平行四邊形勇者
-│   ├── hero_trap.gif          # 動態 GIF：梯形守衛
-│   ├── enemy_crooked.gif      # 動態 GIF：歪歪怪
-│   ├── enemy_shapeless.gif    # 動態 GIF：無形怪
-│   ├── enemy_boss.gif         # 動態 GIF：幾何魔王
-│   ├── card_*.png             # 4 款角色卡面圖
-│   └── bg_*.jpg               # 6 款場景背景圖
-├── README.md                  # 部署說明
-└── HANDOFF.md                 # 本交接文件
+## 2. 最新 v1.2 優化項目（已完成）
+- [x] **修正藍圖連線與數格提示重疊**：12 關藍圖只繪製真實外框邊（絕不畫出誤導性對角線），並將流動數格箭頭固定放置於圖形外側，不遮擋目標格點。
+- [x] **純白底紙＋黑色網線／黑點**：鎖定畫布永遠為白底黑線（格仔紙）與白底黑點（釘點紙），深色模式下亦維持試卷／工作紙視覺標準。
+- [x] **強制輪流切換底紙**：藍圖 1–12 關自動單數關「格仔紙」、雙數關「釘點紙」；自由鍛造每次成功後亦自動輪流切換。
+- [x] **大幅放大畫布與戰鬥卡牌**：畫布放大至 `viewBox 380×380`（最高 `410×410px`）、戰鬥手牌放大至 `104×148px`、鍛造獎勵卡與 GIF 同步放大。
+- [x] **Google Sheet 數據提交**：內建學生資料欄（班別、學號、姓名）與一鍵上傳至 Google 試算表功能（支援 Apps Script Web App 網址或 `?sheetUrl=` 分享參數）。
+
+## 3. 啟用 Google 試算表一鍵自動寫入（老師 30 秒設定）
+1. 開啟 [三年級《四邊形王國》學生學習數據紀錄表](https://docs.google.com/spreadsheets/d/14TL-EGN1-UOQelRA6CkzulbUXdAS2QIlgsl69HkuTYk/edit)。
+2. 點選頂部選單：**擴充功能 → Apps Script**，貼上以下程式碼並儲存：
+```javascript
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("學生紀錄");
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    d.timestamp || new Date().toLocaleString("zh-HK"),
+    d.cls, d.no, d.name, d.blueprints, d.slantedCrafted,
+    d.totalCrafted, d.clearedLevels, d.quizCorrect, d.quizAnswered, d.accuracy
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
 ```
-
-## 3. 進度清單
-- [x] 完全移除菱形角色與題庫，重新平衡三章敵人與 Boss 數值。
-- [x] 將 4 位主角與 3 位敵人轉換為透明背景動態 GIF（`assets/*.gif`）。
-- [x] 加入豐富遊戲動畫（主選單角色巡遊、攻擊衝刺、受擊閃白、浮動傷害字、召喚光環、流動數格虛線、彩紙慶祝與 Web Audio 音效）。
-- [x] 皇家鍛造場支援「釘點紙／格仔紙切換」、「12 關斜放藍圖特訓」、「數格提示開關」與「數學醫生診斷」。
-- [ ] 推送至 GitHub 並連結 Vercel 部署。
-- [ ] 歸檔最終版檔案至 Google Drive `9.四邊形（二）` 資料夾。
+3. 點擊右上角 **部署 → 新增部署作業 → 類型選「網頁應用程式」→ 存取權選「所有人」→ 部署**，複製產生的 `https://script.google.com/macros/s/.../exec` 網址。
+4. 可貼入 `index.html` 的 `DEFAULT_SHEET_WEBAPP_URL`（或直接在遊戲網址後加上 `?sheetUrl=你的AppsScript網址` 分發給學生）即可全班自動寫入試算表！

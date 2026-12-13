@@ -713,10 +713,8 @@ html, body {
 </div>
 
 <script>
-// ============ GOOGLE SHEET CONFIG ============
-// 老師可於下方填入部署好的 Google Apps Script Web App URL，或透過網址參數 ?sheetUrl=... 傳入
-var DEFAULT_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyvpjnniKlM9ejT3S6gkNyZpNrXeiYc0A6Hlvvy8pjZcOGWZjMWhjR38qekXWOZDEpL/exec";
-var GOOGLE_SHEET_VIEW_URL = "https://docs.google.com/spreadsheets/d/14TL-EGN1-UOQelRA6CkzulbUXdAS2QIlgsl69HkuTYk/edit";
+// ============ VERCEL BACKEND ENDPOINT (Google Sheet URL hidden on server) ============
+var SUBMIT_API_URL = "/api/submit";
 
 // ============ LOCAL ASSETS ============
 var IMG = {
@@ -1015,7 +1013,6 @@ var QUIZ_DB = {
 function defaultPersistentState() {
   return {
     student: { cls: "", no: "", name: "" },
-    sheetWebAppUrl: DEFAULT_SHEET_WEBAPP_URL,
     inventory: { trapezoid: 0, rectangle: 1, square: 1, parallelogram: 0 },
     craftedHistory: [],
     completedBlueprints: [],
@@ -1032,7 +1029,6 @@ function loadState() {
     if (raw) {
       var parsed = JSON.parse(raw);
       def.student = Object.assign(def.student, parsed.student || {});
-      def.sheetWebAppUrl = parsed.sheetWebAppUrl || def.sheetWebAppUrl;
       def.inventory = Object.assign(def.inventory, parsed.inventory || {});
       def.craftedHistory = parsed.craftedHistory || [];
       def.completedBlueprints = parsed.completedBlueprints || [];
@@ -1041,11 +1037,6 @@ function loadState() {
       def.stats = Object.assign(def.stats, parsed.stats || {});
     }
   } catch (e) {}
-  // Allow teacher to pass ?sheetUrl=... in shared link
-  try {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get("sheetUrl")) { def.sheetWebAppUrl = params.get("sheetUrl"); }
-  } catch (e) {}
   return def;
 }
 
@@ -1053,7 +1044,6 @@ var saved = loadState();
 var gameState = {
   view: "menu",
   student: saved.student,
-  sheetWebAppUrl: saved.sheetWebAppUrl,
   inventory: saved.inventory,
   craftedHistory: saved.craftedHistory,
   completedBlueprints: saved.completedBlueprints,
@@ -1871,28 +1861,20 @@ function openReportModal(focusForm, fromAll12Done) {
         '<div class="stat-card"><div class="stat-num">' + gameState.clearedLevels.length + ' / ' + LEVELS.length + '</div><div class="stat-lbl">戰場通關章節</div></div>' +
         '<div class="stat-card"><div class="stat-num">' + accStr + '</div><div class="stat-lbl">知識充能正確率 (' + gameState.stats.quizCorrect + '/' + gameState.stats.quizAnswered + ')</div></div>' +
       '</div>' +
-      '<div style="font-size:13px;font-weight:900;margin-bottom:6px;color:#1e3a8a;"><i class="fas fa-user-pen"></i> 學生資料（儲存至 Google 試算表）</div>' +
+      '<div style="font-size:13px;font-weight:900;margin-bottom:6px;color:#1e3a8a;"><i class="fas fa-user-pen"></i> 學生資料</div>' +
       '<div class="form-row">' +
         '<input id="inp-cls" class="form-input" placeholder="班別 (例: 3A)" value="' + (gameState.student.cls || "") + '">' +
         '<input id="inp-no" class="form-input" placeholder="學號 (例: 12)" value="' + (gameState.student.no || "") + '">' +
       '</div>' +
       '<input id="inp-name" class="form-input" style="margin-bottom:8px;" placeholder="學生姓名" value="' + (gameState.student.name || "") + '">' +
-      '<button id="btn-upload-sheet" class="btn-upload-sheet" onclick="submitToGoogleSheet()"><i class="fas fa-cloud-arrow-up"></i> 上傳數據至 Google 試算表</button>' +
-      '<div id="sheet-upload-status" style="font-size:12.5px;font-weight:700;margin-top:6px;text-align:center;"></div>' +
-      '<details style="margin-top:8px;font-size:12px;color:#64748b;">' +
-        '<summary style="cursor:pointer;font-weight:700;">⚙️ 老師設定（Google Apps Script 連結 / 匯出 CSV）</summary>' +
-        '<div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">' +
-          '<input id="inp-sheet-url" class="form-input" style="font-size:12px;" placeholder="貼上 Apps Script Web App 網址 (https://script.google.com/...)" value="' + (gameState.sheetWebAppUrl || "") + '">' +
-          '<div style="display:flex;gap:6px;">' +
-            '<button class="btn-quiz-next" style="margin-top:0;padding:7px;font-size:12px;background:#475569;" onclick="saveSheetUrl()">儲存連結</button>' +
-            '<button class="btn-quiz-next" style="margin-top:0;padding:7px;font-size:12px;background:#0f766e;" onclick="copyCsvRow()">複製數據行</button>' +
-          '</div>' +
-        '</div>' +
-      '</details>' +
+      '<button id="btn-upload-sheet" class="btn-upload-sheet" onclick="submitToGoogleSheet()"><i class="fas fa-cloud-arrow-up"></i> 提交學習紀錄</button>' +
+      '<div id="sheet-upload-status" style="font-size:13px;font-weight:700;margin-top:8px;text-align:center;"></div>' +
       '<button class="btn-quiz-next" onclick="saveStudentInputs(); document.getElementById(\'report-modal\').remove()">關閉</button>' +
     '</div>';
   document.body.appendChild(modal);
-  if (focusForm) {
+  if (fromAll12Done && gameState.student.cls && gameState.student.name) {
+    submitToGoogleSheet();
+  } else if (focusForm) {
     var clsEl = document.getElementById("inp-cls");
     if (clsEl) { clsEl.focus(); }
   }
@@ -1906,16 +1888,6 @@ function saveStudentInputs() {
   if (no) { gameState.student.no = no.value.trim(); }
   if (name) { gameState.student.name = name.value.trim(); }
   saveState();
-}
-
-function saveSheetUrl() {
-  var el = document.getElementById("inp-sheet-url");
-  if (el) {
-    gameState.sheetWebAppUrl = el.value.trim();
-    saveState();
-    var st = document.getElementById("sheet-upload-status");
-    if (st) { st.style.color = "#15803d"; st.textContent = "✅ 已儲存 Google Apps Script 上傳網址！"; }
-  }
 }
 
 function buildRecordPayload() {
@@ -1936,49 +1908,36 @@ function buildRecordPayload() {
   };
 }
 
-function copyCsvRow() {
-  var d = buildRecordPayload();
-  var row = [d.timestamp, d.cls, d.no, d.name, d.blueprints, d.slantedCrafted, d.totalCrafted, d.clearedLevels, d.quizCorrect, d.quizAnswered, d.accuracy].join("\t");
-  var st = document.getElementById("sheet-upload-status");
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(row).then(function() {
-      if (st) { st.style.color = "#0f766e"; st.textContent = "✅ 已複製數據！可直接貼到 Google 試算表。"; }
-    });
-  } else if (st) {
-    st.style.color = "#0f766e"; st.textContent = row;
-  }
-}
-
 function submitToGoogleSheet() {
   var d = buildRecordPayload();
   var st = document.getElementById("sheet-upload-status");
   var btn = document.getElementById("btn-upload-sheet");
   if (!gameState.student.cls || !gameState.student.name) {
     playSfx("error");
-    if (st) { st.style.color = "#dc2626"; st.textContent = "請先填寫「班別」與「學生姓名」再上傳喔！"; }
+    if (st) { st.style.color = "#dc2626"; st.textContent = "請先填寫「班別」與「學生姓名」再提交喔！"; }
     return;
   }
-  var url = (document.getElementById("inp-sheet-url") && document.getElementById("inp-sheet-url").value.trim()) || gameState.sheetWebAppUrl;
-  if (!url) {
-    copyCsvRow();
-    if (st) { st.style.color = "#b45309"; st.textContent = "⚠️ 老師尚未填入 Apps Script 網址，已先幫你複製數據！"; }
-    return;
-  }
-  gameState.sheetWebAppUrl = url; saveState();
-  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 上傳中...'; }
-  fetch(url, {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 提交中...'; }
+  fetch(SUBMIT_API_URL, {
     method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(d)
-  }).then(function() {
-    playSfx("forge"); launchConfetti(20);
-    if (st) { st.style.color = "#15803d"; st.textContent = "✅ 數據已成功上傳至老師的 Google 試算表！"; }
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> 已上傳（可再次更新）'; }
+  }).then(function(res) {
+    return res.json().then(function(data) { return { ok: res.ok && data && data.ok, error: data && data.error }; });
+  }).then(function(result) {
+    if (result.ok) {
+      playSfx("forge"); launchConfetti(20);
+      if (st) { st.style.color = "#15803d"; st.textContent = "✅ 學習紀錄已成功儲存！"; }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> 已儲存（可再次更新）'; }
+    } else {
+      playSfx("error");
+      if (st) { st.style.color = "#dc2626"; st.textContent = "❌ 儲存失敗：" + (result.error || "請稍後再試"); }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-cloud-arrow-up"></i> 重新提交'; }
+    }
   }).catch(function() {
     playSfx("error");
-    if (st) { st.style.color = "#dc2626"; st.textContent = "❌ 上傳失敗，請檢查網絡或稍後再試。"; }
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-cloud-arrow-up"></i> 重新上傳'; }
+    if (st) { st.style.color = "#dc2626"; st.textContent = "❌ 網絡連線失敗，請稍後再試。"; }
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-cloud-arrow-up"></i> 重新提交'; }
   });
 }
 

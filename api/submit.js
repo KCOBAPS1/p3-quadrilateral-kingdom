@@ -2,7 +2,7 @@
 // Hides the Google Apps Script endpoint from the frontend and verifies real write status.
 const APPS_SCRIPT_URL =
   process.env.GOOGLE_SHEET_WEBAPP_URL ||
-  "https://script.google.com/macros/s/AKfycbyvpjnniKlM9ejT3S6gkNyZpNrXeiYc0A6Hlvvy8pjZcOGWZjMWhjR38qekXWOZDEpL/exec";
+  "https://script.google.com/macros/s/AKfycbx3LOEZrZl699hRhyyAJU30SjAABMwUtXpThpNPk2eOrv1OWm4U9pxLCTFwYgsPy40i/exec";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {

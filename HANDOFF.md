@@ -4,6 +4,7 @@
 - **Vercel 正式網址（iPadOS Safari / 課堂投影適用）**：https://p3-quadrilateral-kingdom.vercel.app/
 - **GitHub 儲存庫**：https://github.com/KCOBAPS1/p3-quadrilateral-kingdom
 - **學生數據 Google 試算表（位於 `9.四邊形（二）`）**：https://docs.google.com/spreadsheets/d/14TL-EGN1-UOQelRA6CkzulbUXdAS2QIlgsl69HkuTYk/edit
+- **Apps Script 自動寫入端點（已內建於 `index.html`）**：`https://script.google.com/macros/s/AKfycbyvpjnniKlM9ejT3S6gkNyZpNrXeiYc0A6Hlvvy8pjZcOGWZjMWhjR38qekXWOZDEpL/exec`
 
 ## 2. 最新 v1.2 優化項目（已完成）
 - [x] **修正藍圖連線與數格提示重疊**：12 關藍圖只繪製真實外框邊（絕不畫出誤導性對角線），並將流動數格箭頭固定放置於圖形外側，不遮擋目標格點。
